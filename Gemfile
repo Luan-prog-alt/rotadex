@@ -72,4 +72,4 @@ group :test do
   gem "selenium-webdriver"
 end
 
-gem "devise"
+gem "devise", "~> 5.0"
