@@ -76,3 +76,5 @@ gem "devise", "~> 5.0"
 
 gem "ruby_llm"
 
+
+gem "serpapi", "~> 1.0"
