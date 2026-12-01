@@ -2,9 +2,12 @@
   <i class="fa-solid fa-robot"></i>
 
   <% if user_signed_in? %>
-  <%# if true %>
 
-   <%= link_to "PLAN YOUR NEXT TRIP", new_trip_path, class: "plan-trip-button" %>
+    <%= link_to "PLAN YOUR NEXT TRIP", new_trip_path,
+        class: "plan-trip-button" %>
+
+    <%= link_to "MY TRIPS", trips_path,
+        class: "plan-trip-button secondary-button" %>
 
   <% else %>
 

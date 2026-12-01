@@ -183,6 +183,17 @@
   }
 }
 
+.plan-trip-button.secondary-button {
+  background-color: transparent;
+  border: 2px solid $pokedex-screen-text;
+  color: $pokedex-screen-text;
+
+  &:hover {
+    background-color: $pokedex-screen-text;
+    color: $pokedex-cream;
+  }
+}
+
 // Responsive
 
 @media (max-width: 768px) {
