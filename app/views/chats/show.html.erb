@@ -19,5 +19,9 @@
         </div>
       </div>
     <% end %>
+    <%= simple_form_for [@chat, @message] do |f| %>
+      <%= f.input :content, label: false, placeholder: "Ask Rota about this trip..." %>
+      <%= f.submit "Send", class: "btn btn-primary" %>
+    <% end %>
   </div>
 </div>

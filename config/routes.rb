@@ -4,7 +4,9 @@ Rails.application.routes.draw do
   resources :trips, only: %i[index show new create] do
     resources :chats, only: [:create]
   end
-  resources :chats, only: [:show]
+  resources :chats, only: [:show] do
+    resources :messages, only: [:create]
+  end
 
 
 
