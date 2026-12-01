@@ -2,7 +2,7 @@
 
 <% @trips.each do |trip| %>
   <div>
-    <h2><%= trip.title %></h2>
+    <h2><%= link_to trip.title, trip_path(trip) %></h2>
     <p>Destination: <%= trip.destination %></p>
     <p>Departure: <%= trip.start_date %></p>
     <p>Return: <%= trip.end_date %></p>

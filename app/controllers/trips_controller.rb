@@ -5,6 +5,10 @@ class TripsController < ApplicationController
     @trips = current_user.trips
   end
 
+  def show
+    @trip = current_user.trips.find(params[:id])
+  end
+
   def new
     @trip = Trip.new
   end
