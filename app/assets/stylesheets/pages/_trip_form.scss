@@ -1,0 +1,62 @@
+.trip-form {
+  width: 100%;
+  max-width: 580px;
+  margin: auto;
+  padding: 12px 16px;
+  color: $pokedex-screen-text;
+
+  h2 {
+    font-family: $headers-font;
+    font-size: 20px;
+    text-align: center;
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+
+  .form-label {
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .form-control,
+  .form-select,
+  input[type="date"] {
+    background-color: #D8E8D5;
+    border: 2px solid $pokedex-screen-text;
+    border-radius: 6px;
+    color: $pokedex-screen-text;
+    padding: 10px 12px;
+
+    &:focus {
+      background-color: #E4EFE1;
+      border-color: $pokedex-screen-text;
+      box-shadow: none;
+    }
+  }
+}
+
+.trip-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.trip-form-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+
+  .plan-trip-button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .trip-form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .trip-form h2 {
+    font-size: 16px;
+  }
+}
