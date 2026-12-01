@@ -4,9 +4,7 @@
   <% if user_signed_in? %>
   <%# if true %>
 
-    <button type="button" class="plan-trip-button">
-      PLAN YOUR NEXT TRIP
-    </button>
+   <%= link_to "PLAN YOUR NEXT TRIP", new_trip_path, class: "plan-trip-button" %>
 
   <% else %>
 
