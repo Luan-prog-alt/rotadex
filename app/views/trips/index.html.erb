@@ -1,0 +1,11 @@
+<h1>My Trips</h1>
+
+<% @trips.each do |trip| %>
+  <div>
+    <h2><%= trip.title %></h2>
+    <p>Destination: <%= trip.destination %></p>
+    <p>Departure: <%= trip.start_date %></p>
+    <p>Return: <%= trip.end_date %></p>
+    <p><%= trip.description %></p>
+  </div>
+<% end %>
