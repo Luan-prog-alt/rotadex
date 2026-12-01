@@ -14,13 +14,15 @@ class TripsController < ApplicationController
   end
 
   def create
-    @trip = current_user.trips.build(trip_params)
+  @trip = current_user.trips.build(trip_params)
 
-    if @trip.save
-      redirect_to trips_path
-    else
-      render :new, status: :unprocessable_entity
-    end
+   if @trip.save
+    @chat = @trip.chats.create!(title: @trip.destination)
+    redirect_to chat_path(@chat)
+   else
+    render :new, status: :unprocessable_entity
+
+   end
   end
 
   private
