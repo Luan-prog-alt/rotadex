@@ -1,38 +1,20 @@
-<section class="home-page">
-  <div class="pokedex">
+<div class="screen-content">
+  <i class="fa-solid fa-robot"></i>
 
-    <div class="pokedex-left">
-      <div class="pokedex-lights">
-        <span class="light-blue"></span>
-        <span class="light-red"></span>
-        <span class="light-yellow"></span>
-        <span class="light-green"></span>
-      </div>
+  <% if user_signed_in? %>
+  <%# if true %>
 
-      <div class="pokedex-brand">
-        <i class="fa-solid fa-mountain"></i>
-        <h1>ROTADEX</h1>
-        <p>Your digital travel companion</p>
-      </div>
-    </div>
+    <button type="button" class="plan-trip-button">
+      PLAN YOUR NEXT TRIP
+    </button>
 
-    <div class="pokedex-right">
-      <div class="pokedex-screen">
+  <% else %>
 
-        <div class="screen-header">
-          <span>● ONLINE</span>
-          <i class="fa-solid fa-battery-full"></i>
-        </div>
+    <%= link_to "LOG IN", new_user_session_path,
+        class: "plan-trip-button" %>
 
-        <div class="screen-content">
-          <i class="fa-solid fa-robot"></i>
-          <button type="button" class="plan-trip-button">
-            PLAN YOUR NEXT TRIP
-          </button>
-        </div>
+    <%= link_to "SIGN UP", new_user_registration_path,
+        class: "plan-trip-button" %>
 
-      </div>
-    </div>
-
-  </div>
-</section>
+  <% end %>
+</div>

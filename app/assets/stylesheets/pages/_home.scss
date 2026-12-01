@@ -10,9 +10,10 @@
 .pokedex {
   display: grid;
   grid-template-columns: 30% 70%;
+  grid-template-rows: minmax(0, 1fr);
   width: 100%;
   max-width: 1200px;
-  min-height: 600px;
+  height: 600px;
   background-color: $pokedex-red;
   border: 3px solid $pokedex-dark-red;
   border-radius: 28px;
@@ -100,7 +101,8 @@
 
 .pokedex-screen {
   width: 100%;
-  min-height: 520px;
+  min-height: 0;
+  overflow-y: auto;
   background-color: $pokedex-green;
   border: 16px solid $pokedex-black;
   border-radius: 20px;
@@ -156,13 +158,39 @@
     box-shadow: none;
   }
 }
+.screen-back-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: $pokedex-screen-text;
+  text-decoration: none;
+  font-weight: 600;
+
+  &:hover {
+    color: $pokedex-screen-text;
+    opacity: 0.7;
+  }
+}
+
+.plan-trip-button {
+  min-width: 220px;
+  text-decoration: none;
+  text-align: center;
+
+  &:hover {
+    color: $pokedex-cream;
+    text-decoration: none;
+  }
+}
 
 // Responsive
 
 @media (max-width: 768px) {
   .pokedex {
-    grid-template-columns: 1fr;
-  }
+  grid-template-columns: 1fr;
+  grid-template-rows: auto;
+  height: auto;
+}
 
   .pokedex-left {
     min-height: 280px;
@@ -171,9 +199,11 @@
     padding-top: 100px;
   }
 
-  .pokedex-right {
-    padding: 20px;
-  }
+ .pokedex-right {
+  display: flex;
+  padding: 32px;
+  min-height: 0;
+}
 
   .pokedex-screen {
     min-height: 400px;

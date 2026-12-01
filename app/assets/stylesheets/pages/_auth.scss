@@ -1,0 +1,66 @@
+.auth-screen {
+  width: 100%;
+  max-width: 420px;
+  margin: auto;
+  padding: 32px 16px;
+  color: $pokedex-screen-text;
+
+  h2 {
+    font-family: $headers-font;
+    font-size: 24px;
+    text-align: center;
+    margin-bottom: 32px;
+  }
+
+  .form-label {
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .form-control {
+    background-color: #D8E8D5;
+    border: 2px solid $pokedex-screen-text;
+    border-radius: 6px;
+    color: $pokedex-screen-text;
+    padding: 12px;
+
+    &:focus {
+      background-color: #E4EFE1;
+      border-color: $pokedex-screen-text;
+      box-shadow: none;
+      outline: 2px solid $pokedex-screen-text;
+    }
+  }
+
+  .form-check-input {
+    border-color: $pokedex-screen-text;
+
+    &:checked {
+      background-color: $pokedex-screen-text;
+      border-color: $pokedex-screen-text;
+    }
+  }
+
+  .form-actions {
+    margin-top: 24px;
+
+    .plan-trip-button {
+      width: 100%;
+    }
+  }
+}
+
+.auth-links {
+  margin-top: 24px;
+  text-align: center;
+
+  a {
+    color: $pokedex-screen-text;
+    font-size: 14px;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
