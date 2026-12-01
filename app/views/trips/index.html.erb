@@ -1,11 +1,34 @@
-<h1>My Trips</h1>
+<div class="trips-page">
 
-<% @trips.each do |trip| %>
-  <div>
-    <h2><%= link_to trip.title, trip_path(trip) %></h2>
-    <p>Destination: <%= trip.destination %></p>
-    <p>Departure: <%= trip.start_date %></p>
-    <p>Return: <%= trip.end_date %></p>
-    <p><%= trip.description %></p>
+  <div class="trips-header">
+    <h2>MY TRIPS</h2>
+
+    <%= link_to "+ NEW TRIP", new_trip_path,
+                class: "new-trip-button" %>
   </div>
-<% end %>
+
+  <div class="trips-list">
+    <% @trips.each do |trip| %>
+
+      <%= link_to trip_path(trip), class: "trip-card" do %>
+
+        <i class="fa-solid fa-location-dot trip-icon"></i>
+
+        <div class="trip-info">
+          <h3><%= trip.destination %></h3>
+
+          <p>
+            <%= trip.start_date.strftime("%b %d, %Y") %>
+            —
+            <%= trip.end_date.strftime("%b %d, %Y") %>
+          </p>
+        </div>
+
+        <i class="fa-solid fa-chevron-right"></i>
+
+      <% end %>
+
+    <% end %>
+  </div>
+
+</div>
