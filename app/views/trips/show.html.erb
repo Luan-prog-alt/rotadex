@@ -21,7 +21,7 @@
 
     <ul class="mt-3">
       <% @trip.chats.each do |chat| %>
-        <li><%= chat.title %></li>
+        <li><%= link_to chat.title, chat_path(chat) %></li>
       <% end %>
     </ul>
   </div>
