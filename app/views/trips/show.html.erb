@@ -14,5 +14,16 @@
       </p>
       <p class="mb-0"><%= @trip.description %></p>
     </div>
+      <div class="mt-4">
+    <h2>Chats</h2>
+
+    <%= button_to "New chat", trip_chats_path(@trip), class: "btn btn-primary" %>
+
+    <ul class="mt-3">
+      <% @trip.chats.each do |chat| %>
+        <li><%= chat.title %></li>
+      <% end %>
+    </ul>
+  </div>
   </div>
 </div>

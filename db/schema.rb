@@ -10,9 +10,17 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_01_161516) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_01_171739) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "chats", force: :cascade do |t|
+    t.string "title"
+    t.bigint "trip_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["trip_id"], name: "index_chats_on_trip_id"
+  end
 
   create_table "trips", force: :cascade do |t|
     t.string "title"
@@ -41,5 +49,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_161516) do
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
+  add_foreign_key "chats", "trips"
   add_foreign_key "trips", "users"
 end
