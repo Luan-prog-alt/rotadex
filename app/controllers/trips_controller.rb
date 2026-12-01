@@ -31,7 +31,8 @@ class TripsController < ApplicationController
       :start_date,
       :end_date,
       :travelers,
-      :budget
+      :budget,
+      :currency
     )
   end
 end

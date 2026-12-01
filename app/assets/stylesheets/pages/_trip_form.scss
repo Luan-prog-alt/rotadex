@@ -41,6 +41,16 @@
   gap: 16px;
 }
 
+.trip-budget-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 90px;
+  gap: 8px;
+
+  .form-select {
+    padding: 10px 8px;
+  }
+}
+
 .trip-form-actions {
   display: flex;
   justify-content: center;

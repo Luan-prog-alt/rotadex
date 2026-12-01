@@ -15,8 +15,15 @@
       <%= f.input :travelers,
                   placeholder: "Number of travelers" %>
 
-      <%= f.input :budget,
-                  placeholder: "Your budget" %>
+      <div class="trip-budget-row">
+        <%= f.input :budget,
+                    label: "Total budget",
+                    placeholder: "Budget" %>
+
+        <%= f.input :currency,
+                    collection: %w[USD BRL EUR GBP CAD AUD JPY CHF MXN],
+                    include_blank: false %>
+      </div>
     </div>
 
     <div class="trip-form-actions">

@@ -12,6 +12,14 @@ class Trip < ApplicationRecord
     greater_than: 0
   }
 
+  validates :currency, inclusion: {
+    in: %w[USD BRL EUR GBP CAD AUD JPY CHF MXN]
+  }, allow_nil: true, on: :update
+
+  validates :currency, inclusion: {
+    in: %w[USD BRL EUR GBP CAD AUD JPY CHF MXN]
+  }, on: :create
+
   validate :valid_trip_dates
 
   private
