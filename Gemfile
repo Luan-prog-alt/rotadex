@@ -78,3 +78,5 @@ gem "ruby_llm"
 
 
 gem "serpapi", "~> 1.0"
+
+gem "redcarpet", "~> 3.6"

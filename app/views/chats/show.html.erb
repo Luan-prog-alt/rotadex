@@ -1,27 +1,67 @@
-<div class="container mt-5">
-  <%= link_to "← Back to trip", trip_path(@chat.trip), class: "text-decoration-none" %>
+<div class="chat-page">
 
-  <h1 class="mt-3"><%= @chat.title %></h1>
-  <p class="text-muted">
-    <i class="fa-solid fa-location-dot"></i> <%= @chat.trip.destination %>
-  </p>
+  <div class="chat-header">
+    <h1>
+      <i class="fa-solid fa-location-dot"></i>
+      <%= @chat.trip.destination %>
+    </h1>
+  </div>
 
-  <div class="mt-4">
+  <div class="chat-messages">
+
     <% if @messages.empty? %>
-      <p class="text-muted">No messages yet.</p>
+      <p>No messages yet.</p>
     <% end %>
 
     <% @messages.each do |message| %>
-      <div class="card mb-3">
-        <div class="card-body">
-          <strong><%= message.role == "user" ? "You" : "Rota" %></strong>
-          <p class="mb-0"><%= message.content %></p>
+      <div class="chat-message <%= message.role %>">
+
+        <span class="message-author">
+          <%= message.role == "user" ? "You" : "RotaDex" %>
+        </span>
+
+        <div class="message-content">
+         <% if message.role == "assistant" %>
+              <%= markdown(message.content) %>
+
+              <% hotels = message.places.select { |place| place["type"].to_s.downcase.include?("hotel") } %>
+
+              <% if hotels.any? %>
+                <div class="hotel-recommendations">
+                  <div class="hotel-cards">
+                    <% hotels.each_with_index do |place, index| %>
+                      <%= render "chats/hotel_card", place: place, number: index + 1 %>
+                    <% end %>
+                  </div>
+
+                  <% if hotels.all? { |place| place["latitude"].present? && place["longitude"].present? } %>
+                    <%= render "chats/hotel_map", places: hotels %>
+                  <% end %>
+                </div>
+              <% end %>
+            <% else %>
+              <%= message.content %>
+            <% end %>
         </div>
+
       </div>
     <% end %>
+
+  </div>
+
+  <div class="chat-input">
     <%= simple_form_for [@chat, @message] do |f| %>
-      <%= f.input :content, label: false, placeholder: "Ask Rota about this trip..." %>
-      <%= f.submit "Send", class: "btn btn-primary" %>
+
+      <%= f.input :content,
+          label: false,
+          placeholder: "Ask RotaDex about your trip...",
+          input_html: { rows: 1 } %>
+
+      <%= f.button :button, class: "chat-send-button" do %>
+        <i class="fa-solid fa-paper-plane"></i>
+      <% end %>
+
     <% end %>
   </div>
+
 </div>

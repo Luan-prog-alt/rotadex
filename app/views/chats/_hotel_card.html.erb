@@ -1,0 +1,33 @@
+<div class="hotel-card">
+  <% if place["thumbnail"].present? %>
+    <%= image_tag place["thumbnail"],
+        alt: place["name"],
+        class: "hotel-card-image",
+        loading: "lazy" %>
+  <% end %>
+
+  <div class="hotel-card-content">
+    <h3><%= number %>. <%= place["name"] %></h3>
+
+    <% if place["rating"].present? %>
+      <div class="hotel-card-rating">
+        <i class="fa-solid fa-star"></i>
+        <%= place["rating"] %>
+        <span>(<%= place["reviews"] %> reviews)</span>
+      </div>
+    <% end %>
+
+    <p class="hotel-card-address">
+      <i class="fa-solid fa-location-dot"></i>
+      <%= place["address"] %>
+    </p>
+
+    <% if place["website"].present? %>
+      <%= link_to "Visit website",
+          place["website"],
+          target: "_blank",
+          rel: "noopener noreferrer",
+          class: "hotel-card-link" %>
+    <% end %>
+  </div>
+</div>
