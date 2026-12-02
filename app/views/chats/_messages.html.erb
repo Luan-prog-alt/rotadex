@@ -7,5 +7,7 @@
   <% messages.each do |message| %>
     <%= render "chats/message", message: message %>
   <% end %>
-
+  <div data-chat-loading-target="indicator" hidden>
+  RotaDex is thinking...
+  </div>
 </div>

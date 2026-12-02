@@ -1,0 +1,8 @@
+<%= turbo_stream.append "messages" do %>
+  <%= render "chats/message", message: @message %>
+  <%= render "chats/message", message: @chat.messages.where(role: "assistant").order(:created_at).last %>
+<% end %>
+
+<%= turbo_stream.replace "new_message_container" do %>
+  <%= render "chats/form", chat: @chat, message: Message.new %>
+<% end %>
