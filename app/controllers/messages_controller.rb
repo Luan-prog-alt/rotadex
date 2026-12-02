@@ -3,6 +3,14 @@ class MessagesController < ApplicationController
 
   def create
     @chat = current_user.chats.find(params[:chat_id])
+
+    if @chat.messages.where(role: "user").count >= 3
+      redirect_to chat_path(@chat),
+                  alert: "You have reached the 3-message limit.",
+                  status: :see_other
+      return
+    end
+
     @message = @chat.messages.new(message_params)
     @message.role = "user"
 

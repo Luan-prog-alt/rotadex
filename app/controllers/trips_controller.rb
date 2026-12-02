@@ -7,6 +7,11 @@ class TripsController < ApplicationController
 
   def show
     @trip = current_user.trips.find(params[:id])
+    @chat = @trip.chats.order(:created_at).first
+
+    return unless @chat
+
+    redirect_to chat_path(@chat)
   end
 
   def new
