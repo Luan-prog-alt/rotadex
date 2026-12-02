@@ -8,9 +8,16 @@ class MessagesController < ApplicationController
 
     if @message.save
       TravelAssistantService.new(@chat).reply(@message)
-      redirect_to chat_path(@chat)
+
+      respond_to do |format|
+        format.html { redirect_to chat_path(@chat) }
+        format.turbo_stream
+      end
     else
-      redirect_to chat_path(@chat), alert: "Message can't be blank."
+      respond_to do |format|
+        format.html { redirect_to chat_path(@chat), alert: "Message can't be blank." }
+        format.turbo_stream { redirect_to chat_path(@chat), alert: "Message can't be blank." }
+      end
     end
   end
 

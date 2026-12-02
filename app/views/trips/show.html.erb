@@ -1,29 +1,83 @@
-<div class="container mt-5">
-  <%= link_to "← Back to my trips", trips_path, class: "text-decoration-none" %>
+<div class="trip-show-page">
 
-  <h1 class="mt-3"><%= @trip.title %></h1>
-  <p class="text-muted">
-    <i class="fa-solid fa-location-dot"></i> <%= @trip.destination %>
-  </p>
+  <div class="trip-back">
+    <%= link_to "← Back to my trips", trips_path %>
+  </div>
 
-  <div class="card mt-4">
-    <div class="card-body">
-      <p>
-        <strong>Dates:</strong>
-        <%= @trip.start_date.strftime("%b %d, %Y") %> – <%= @trip.end_date.strftime("%b %d, %Y") %>
+  <div class="trip-hero">
+    <div>
+      <p class="trip-location">
+        <i class="fa-solid fa-location-dot"></i>
+        <%= @trip.destination %>
       </p>
-      <p class="mb-0"><%= @trip.description %></p>
-    </div>
-      <div class="mt-4">
-    <h2>Chats</h2>
 
-    <%= button_to "New chat", trip_chats_path(@trip), class: "btn btn-primary" %>
+      <h1><%= @trip.title %></h1>
 
-    <ul class="mt-3">
-      <% @trip.chats.each do |chat| %>
-        <li><%= link_to chat.title, chat_path(chat) %></li>
+      <p class="trip-dates">
+        <strong><%= @trip.start_date.strftime("%b %d, %Y") %></strong>
+        –
+        <strong><%= @trip.end_date.strftime("%b %d, %Y") %></strong>
+      </p>
+
+      <% if @trip.description.present? %>
+        <p class="trip-description"><%= @trip.description %></p>
       <% end %>
-    </ul>
+    </div>
+
+    <%= button_to "＋ New chat",
+        trip_chats_path(@trip),
+        class: "trip-new-chat-btn" %>
   </div>
+
+  <div class="trip-chats-section">
+
+    <div class="trip-chats-header">
+      <div>
+        <h2>Your conversations</h2>
+        <p>Continue planning your trip with RotaDex.</p>
+      </div>
+
+      <span class="chat-count">
+        <%= @trip.chats.count %>
+        <%= @trip.chats.count == 1 ? "chat" : "chats" %>
+      </span>
+    </div>
+
+    <div class="trip-chat-list">
+
+      <% if @trip.chats.any? %>
+
+        <% @trip.chats.each do |chat| %>
+          <%= link_to chat_path(chat), class: "trip-chat-card" do %>
+
+            <div class="trip-chat-icon">
+              <i class="fa-solid fa-comments"></i>
+            </div>
+
+            <div class="trip-chat-info">
+              <h3><%= chat.title %></h3>
+              <p>Open conversation with RotaDex</p>
+            </div>
+
+            <div class="trip-chat-arrow">
+              →
+            </div>
+
+          <% end %>
+        <% end %>
+
+      <% else %>
+
+        <div class="trip-empty-chats">
+          <i class="fa-solid fa-comment-dots"></i>
+          <h3>No conversations yet</h3>
+          <p>Start a chat with RotaDex to begin planning your trip.</p>
+        </div>
+
+      <% end %>
+
+    </div>
+
   </div>
+
 </div>
