@@ -1,0 +1,17 @@
+<% if places.any? %>
+  <div class="hotel-recommendations">
+
+    <div class="hotel-cards">
+      <% places.each_with_index do |place, index| %>
+        <%= render "chats/place_card",
+                   place: place,
+                   number: index + 1 %>
+      <% end %>
+    </div>
+
+    <% if places.all? { |place| place["latitude"].present? && place["longitude"].present? } %>
+      <%= render "chats/place_map", places: places %>
+    <% end %>
+
+  </div>
+<% end %>

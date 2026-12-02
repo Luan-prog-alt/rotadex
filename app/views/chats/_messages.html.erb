@@ -1,0 +1,11 @@
+<div class="chat-messages" id="messages" data-controller="auto-scroll">
+
+  <% if messages.empty? %>
+    <p>No messages yet.</p>
+  <% end %>
+
+  <% messages.each do |message| %>
+    <%= render "chats/message", message: message %>
+  <% end %>
+
+</div>
