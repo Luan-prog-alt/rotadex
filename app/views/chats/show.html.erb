@@ -49,25 +49,18 @@
 
   </div>
 
-    <div class="chat-input">
-    <% if @chat.message_limit_reached? %>
-      <p class="text-muted mb-2">
-        This chat reached the limit of <%= Chat::MAX_USER_MESSAGES %> messages.
-      </p>
-      <%= button_to "Start a new chat", trip_chats_path(@chat.trip), class: "btn btn-primary" %>
-    <% else %>
-      <%= simple_form_for [@chat, @message] do |f| %>
+  <div class="chat-input">
+    <%= simple_form_for [@chat, @message] do |f| %>
 
-        <%= f.input :content,
-            label: false,
-            placeholder: "Ask RotaDex about your trip...",
-            input_html: { rows: 1 } %>
+      <%= f.input :content,
+          label: false,
+          placeholder: "Ask RotaDex about your trip...",
+          input_html: { rows: 1 } %>
 
-        <%= f.button :button, class: "chat-send-button" do %>
-          <i class="fa-solid fa-paper-plane"></i>
-        <% end %>
-
+      <%= f.button :button, class: "chat-send-button" do %>
+        <i class="fa-solid fa-paper-plane"></i>
       <% end %>
+
     <% end %>
   </div>
 
