@@ -7,7 +7,7 @@ class ChatsController < ApplicationController
 
   def create
     @trip = current_user.trips.find(params[:trip_id])
-    @chat = @trip.chats.new(title: "New chat")
+    @chat = @trip.chats.new(title: "#{@trip.destination} - Chat #{@trip.chats.count + 1}")
 
     if @chat.save
       redirect_to chat_path(@chat), notice: "Chat created."

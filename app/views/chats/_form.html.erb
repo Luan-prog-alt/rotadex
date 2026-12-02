@@ -1,21 +1,29 @@
 <div class="chat-input" id="new_message_container">
 
-  <%= simple_form_for [chat, message],
-      html: {
-        data: {
-          action: "submit->chat-loading#show"
-        }
-      } do |f| %>
+  <% if chat.messages.where(role: "user").count >= 3 %>
 
-    <%= f.input :content,
-        label: false,
-        placeholder: "Ask RotaDex about your trip...",
-        input_html: { rows: 1 } %>
+    <p>You have reached the 3-message limit. Start a new chat to continue.</p>
 
-    <%= f.button :button,
-        class: "chat-send-button",
-        data: { "chat-loading-target": "button" } do %>
-      <i class="fa-solid fa-paper-plane"></i>
+  <% else %>
+
+    <%= simple_form_for [chat, message],
+        html: {
+          data: {
+            action: "submit->chat-loading#show"
+          }
+        } do |f| %>
+
+      <%= f.input :content,
+          label: false,
+          placeholder: "Ask RotaDex about your trip...",
+          input_html: { rows: 1 } %>
+
+      <%= f.button :button,
+          class: "chat-send-button",
+          data: { "chat-loading-target": "button" } do %>
+        <i class="fa-solid fa-paper-plane"></i>
+      <% end %>
+
     <% end %>
 
   <% end %>
