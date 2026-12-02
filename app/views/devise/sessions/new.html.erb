@@ -9,9 +9,19 @@
                   autofocus: true,
                   input_html: { autocomplete: "email" } %>
 
-      <%= f.input :password,
-                  required: false,
-                  input_html: { autocomplete: "current-password" } %>
+     <div data-controller="password">
+  <%= f.input :password,
+              required: false,
+              input_html: {
+                autocomplete: "current-password",
+                data: { password_target: "input" }
+              } %>
+
+  <button type="button"
+          data-action="click->password#toggle">
+    👁 Show / Hide
+  </button>
+</div>
 
       <%= f.input :remember_me, as: :boolean if devise_mapping.rememberable? %>
     </div>
