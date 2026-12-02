@@ -3,6 +3,12 @@ class MessagesController < ApplicationController
 
   def create
     @chat = current_user.chats.find(params[:chat_id])
+
+    if @chat.message_limit_reached?
+      return redirect_to chat_path(@chat),
+                         alert: "This chat reached the limit of #{Chat::MAX_USER_MESSAGES} messages. Start a new chat to keep planning."
+    end
+
     @message = @chat.messages.new(message_params)
     @message.role = "user"
 
