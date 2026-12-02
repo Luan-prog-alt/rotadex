@@ -1,0 +1,16 @@
+<div class="chat-input">
+
+  <%= simple_form_for [chat, message] do |f| %>
+
+    <%= f.input :content,
+        label: false,
+        placeholder: "Ask RotaDex about your trip...",
+        input_html: { rows: 1 } %>
+
+    <%= f.button :button, class: "chat-send-button" do %>
+      <i class="fa-solid fa-paper-plane"></i>
+    <% end %>
+
+  <% end %>
+
+</div>
