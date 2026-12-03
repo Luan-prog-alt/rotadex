@@ -1,5 +1,28 @@
-<div class="hotel-map"
+<div class="map-explorer"
      data-controller="map"
      data-map-api-key-value="<%= ENV['MAPBOX_API_KEY'] %>"
      data-map-places-value="<%= places.to_json %>">
+
+  <div class="map-filters">
+
+    <% [["All", "all"],
+        ["Hotels", "hotel"],
+        ["Restaurants", "restaurant"],
+        ["Attractions", "attraction"]].each do |label, category| %>
+
+      <button type="button"
+              class="map-filter-button"
+              data-map-target="filterButton"
+              data-category="<%= category %>"
+              data-action="click->map#filter"
+              aria-pressed="<%= category == 'all' %>">
+        <%= label %>
+      </button>
+
+    <% end %>
+
+  </div>
+
+  <div class="hotel-map" data-map-target="canvas"></div>
+
 </div>

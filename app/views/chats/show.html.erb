@@ -16,6 +16,8 @@
 
   </div>
 
+  <%= render "chats/trip_map", trip: @chat.trip %>
+
   <%= render "chats/messages", messages: @messages %>
 
   <%= render "chats/form", chat: @chat, message: @message %>

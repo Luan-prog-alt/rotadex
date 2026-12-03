@@ -8,3 +8,7 @@
       chat: @chat,
       message: Message.new %>
 <% end %>
+
+<%= turbo_stream.replace "trip_map" do %>
+  <%= render "chats/trip_map", trip: @chat.trip %>
+<% end %>

@@ -1,0 +1,15 @@
+<div id="trip_map">
+
+  <% places = trip.recommended_places.select do |place| %>
+    <% place["latitude"].present? && place["longitude"].present? %>
+  <% end %>
+
+  <% if places.any? %>
+
+    <h3>Explore <%= trip.destination %></h3>
+
+    <%= render "chats/place_map", places: places %>
+
+  <% end %>
+
+</div>

@@ -9,9 +9,5 @@
       <% end %>
     </div>
 
-    <% if places.all? { |place| place["latitude"].present? && place["longitude"].present? } %>
-      <%= render "chats/place_map", places: places %>
-    <% end %>
-
   </div>
 <% end %>
