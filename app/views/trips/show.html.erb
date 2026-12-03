@@ -47,7 +47,7 @@
 
       <% if @trip.chats.any? %>
 
-        <% @trip.chats.each do |chat| %>
+        <% @trip.chats.order(:created_at).each_with_index do |chat, index| %>
           <%= link_to chat_path(chat), class: "trip-chat-card" do %>
 
             <div class="trip-chat-icon">
@@ -55,7 +55,7 @@
             </div>
 
             <div class="trip-chat-info">
-              <h3><%= chat.title %></h3>
+              <h3><%= @trip.destination %> - Chat <%= index + 1 %></h3>
               <p>Open conversation with RotaDex</p>
             </div>
 
