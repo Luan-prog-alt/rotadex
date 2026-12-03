@@ -1,8 +1,10 @@
 <div class="hotel-card"
      data-controller="place-card"
      data-place-id="<%= place["place_id"] %>"
+     data-category="<%= place["category"] %>"
      data-place-card-place-id-value="<%= place["place_id"] %>"
      data-action="click->place-card#select">
+
   <% if place["thumbnail"].present? %>
     <%= image_tag place["thumbnail"],
         alt: place["name"],
@@ -11,7 +13,10 @@
   <% end %>
 
   <div class="hotel-card-content">
-    <h3><%= "#{number}. " if number.present? %><%= place["name"] %></h3>
+
+    <h3>
+      <%= "#{number}. " if number.present? %><%= place["name"] %>
+    </h3>
 
     <% if place["rating"].present? %>
       <div class="hotel-card-rating">
@@ -33,5 +38,7 @@
           rel: "noopener noreferrer",
           class: "hotel-card-link" %>
     <% end %>
+
   </div>
+
 </div>

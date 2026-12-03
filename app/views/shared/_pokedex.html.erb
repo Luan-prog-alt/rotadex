@@ -21,19 +21,35 @@
 
         <div class="screen-header">
 
-          <% if current_page?(root_path) %>
+          <% if controller_name == "chats" && action_name == "show" %>
+
+            <%= link_to trip_path(@chat.trip), class: "screen-back-button" do %>
+              <i class="fa-solid fa-arrow-left"></i>
+              Back to trip
+            <% end %>
+
+            <h1 class="screen-trip-title">
+              <i class="fa-solid fa-location-dot"></i>
+              <%= @chat.trip.destination %>
+            </h1>
+
+          <% elsif current_page?(root_path) %>
+
             <span>● ONLINE</span>
+
           <% else %>
+
             <%= link_to root_path, class: "screen-back-button" do %>
               <i class="fa-solid fa-arrow-left"></i>
               BACK
             <% end %>
+
           <% end %>
 
           <% if user_signed_in? %>
             <%= link_to "LOG OUT", destroy_user_session_path,
-            class: "screen-back-button",
-            data: { turbo_method: :delete } %>
+                class: "screen-back-button",
+                data: { turbo_method: :delete } %>
           <% else %>
             <i class="fa-solid fa-battery-full"></i>
           <% end %>

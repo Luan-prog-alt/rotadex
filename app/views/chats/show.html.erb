@@ -2,25 +2,13 @@
      data-controller="chat-loading"
      data-action="turbo:submit-end->chat-loading#hide">
 
-  <div class="chat-header">
-
-    <%= link_to trip_path(@chat.trip), class: "chat-back-link" do %>
-      <i class="fa-solid fa-arrow-left"></i>
-      Back to trip
-    <% end %>
-
-    <h1>
-      <i class="fa-solid fa-location-dot"></i>
-      <%= @chat.trip.destination %>
-    </h1>
-
-  </div>
-
   <div class="chat-workspace">
 
     <section class="chat-panel">
 
       <%= render "chats/messages", messages: @messages %>
+
+      <%= render "chats/form", chat: @chat, message: @message %>
 
     </section>
 
@@ -31,7 +19,5 @@
     </aside>
 
   </div>
-
-  <%= render "chats/form", chat: @chat, message: @message %>
 
 </div>

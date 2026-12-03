@@ -54,6 +54,12 @@ export default class extends Controller {
     })
   }
 
+  get cards() {
+    return this.element
+      .closest("#trip_map")
+      ?.querySelectorAll(".hotel-card[data-place-id]") || []
+  }
+
   filter(event) {
     if (!this.map) return
 
@@ -77,7 +83,19 @@ export default class extends Controller {
       if (visible) {
         marker.addTo(this.map)
       } else {
+        marker.getElement().classList.remove("is-selected")
         marker.remove()
+      }
+    })
+
+    this.cards.forEach(card => {
+      const visible =
+        category === "all" || card.dataset.category === category
+
+      card.hidden = !visible
+
+      if (!visible) {
+        card.classList.remove("is-selected")
       }
     })
 
@@ -96,6 +114,11 @@ export default class extends Controller {
     if (!selected) return
 
     const { marker, place } = selected
+
+    if (marker.getElement().classList.contains("is-selected")) {
+      this.clearSelection()
+      return
+    }
 
     if (
       this.activeCategory !== "all" &&
@@ -117,33 +140,47 @@ export default class extends Controller {
     }
   }
 
+  clearSelection() {
+    this.markers.forEach(({ marker }) => {
+      marker.getElement().classList.remove("is-selected")
+
+      if (marker.getPopup()?.isOpen()) {
+        marker.getPopup().remove()
+      }
+    })
+
+    this.cards.forEach(card => {
+      card.classList.remove("is-selected")
+    })
+  }
+
   highlightPlace(placeId, scroll = true) {
     if (!placeId) return
 
     this.markers.forEach(({ marker, place }) => {
+      const selected = place.place_id === placeId
+
       marker.getElement().classList.toggle(
         "is-selected",
-        place.place_id === placeId
+        selected
       )
 
-      if (
-        place.place_id !== placeId &&
-        marker.getPopup()?.isOpen()
-      ) {
+      if (!selected && marker.getPopup()?.isOpen()) {
         marker.getPopup().remove()
       }
     })
 
     let selectedCard = null
 
-    document.querySelectorAll(".hotel-card[data-place-id]")
-      .forEach(card => {
-        const selected = card.dataset.placeId === placeId
+    this.cards.forEach(card => {
+      const selected = card.dataset.placeId === placeId
 
-        card.classList.toggle("is-selected", selected)
+      card.classList.toggle("is-selected", selected)
 
-        if (selected) selectedCard = card
-      })
+      if (selected && !card.hidden) {
+        selectedCard = card
+      }
+    })
 
     if (scroll && selectedCard) {
       selectedCard.scrollIntoView({
