@@ -1,8 +1,3 @@
-<%= turbo_stream.replace "messages" do %>
-  <%= render "chats/messages",
-      messages: @chat.messages.order(:created_at) %>
-<% end %>
-
 <%= turbo_stream.replace "new_message_container" do %>
   <%= render "chats/form",
       chat: @chat,
