@@ -1,7 +1,11 @@
+
 <div class="trips-page">
 
   <div class="trips-header">
-    <h2>MY TRIPS</h2>
+    <div>
+      <h2>MY TRIPS</h2>
+      <p>Your adventures</p>
+    </div>
 
     <%= link_to "+ NEW TRIP", new_trip_path,
                 class: "new-trip-button" %>
@@ -10,23 +14,60 @@
   <div class="trips-list">
     <% @trips.each do |trip| %>
 
-      <%= link_to trip_path(trip), class: "trip-card" do %>
+      <div class="trip-card">
 
-        <i class="fa-solid fa-location-dot trip-icon"></i>
+        <%= link_to trip_path(trip), class: "trip-card-link" do %>
 
-        <div class="trip-info">
-          <h3><%= trip.destination %></h3>
+          <div class="trip-cover">
+            <% if trip.cover_image_url.present? %>
+              <%= image_tag trip.cover_image_url,
+                            alt: trip.destination,
+                            loading: "lazy" %>
+            <% else %>
+              <i class="fa-solid fa-image"></i>
+            <% end %>
+          </div>
 
-          <p>
-            <%= trip.start_date.strftime("%b %d, %Y") %>
-            —
-            <%= trip.end_date.strftime("%b %d, %Y") %>
-          </p>
-        </div>
+          <div class="trip-info">
+            <h3><%= trip.destination %></h3>
 
-        <i class="fa-solid fa-chevron-right"></i>
+            <p>
+              <i class="fa-regular fa-calendar"></i>
+              <%= trip.start_date.strftime("%b %d") %> –
+              <%= trip.end_date.strftime("%b %d, %Y") %>
+            </p>
 
-      <% end %>
+            <p>
+              <i class="fa-solid fa-user-group"></i>
+              <%= pluralize(trip.travelers, "traveler") %>
+            </p>
+
+            <p>
+              <i class="fa-solid fa-wallet"></i>
+              <%= trip.currency %>
+              <%= number_with_delimiter(trip.budget.to_f.round(2)) %>
+            </p>
+          </div>
+
+          <i class="fa-solid fa-chevron-right trip-arrow"></i>
+
+        <% end %>
+
+        <%= button_to trip_path(trip),
+                      method: :delete,
+                      class: "trip-delete-button",
+                      title: "Delete trip",
+                      aria: { label: "Delete trip to #{trip.destination}" },
+                      form: {
+                        class: "trip-delete-form",
+                        data: {
+                          turbo_confirm: "Are you sure you want to delete this trip? All associated conversations will also be deleted."
+                        }
+                      } do %>
+          <i class="fa-solid fa-trash-can"></i>
+        <% end %>
+
+      </div>
 
     <% end %>
   </div>

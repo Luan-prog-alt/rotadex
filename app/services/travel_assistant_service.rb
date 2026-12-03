@@ -15,7 +15,24 @@ class TravelAssistantService
   end
 
   def reply(message, assistant_message)
-    generate_response(message.content, message.id, assistant_message)
+    first_message = @chat.messages.where(role: "user").count == 1
+
+    content = message.content
+
+    if first_message
+      content = <<~PROMPT
+        #{message.content}
+
+        Also generate a short title of 3 to 6 words
+        representing the user's main travel interest.
+
+        Write the title in the user's language.
+        Include it on a separate line using this format:
+        [[CHAT_TITLE:Your title here]]
+      PROMPT
+    end
+
+    generate_response(content, message.id, assistant_message)
   end
 
   private
@@ -29,6 +46,7 @@ class TravelAssistantService
 
     messages = @chat.messages.order(:created_at, :id)
     messages = messages.where.not(id: message_id) if message_id
+    messages = messages.where.not(id: assistant_message.id) if assistant_message
 
     messages.each do |message|
       ai_chat.add_message(
@@ -45,7 +63,9 @@ class TravelAssistantService
       full_content += chunk.content
 
       if assistant_message
-        assistant_message.update_column(:content, full_content)
+        visible_content = clean_response(full_content)
+
+        assistant_message.update_column(:content, visible_content)
 
         Turbo::StreamsChannel.broadcast_replace_to(
           @chat,
@@ -56,15 +76,19 @@ class TravelAssistantService
       end
     end
 
+    if message_id && @chat.messages.where(role: "user").count == 1
+      chat_title = full_content[/\[\[CHAT_TITLE:([^\]]+)\]\]/, 1]
+
+      @chat.update!(title: chat_title.strip.truncate(80)) if chat_title.present?
+    end
+
     place_ids = full_content.scan(/\[\[PLACE_ID:([^\]]+)\]\]/).flatten
 
     recommended_places = place_ids.filter_map do |id|
       search_tool.places.find { |place| place[:place_id] == id }
     end.uniq
 
-    clean_content = full_content
-      .gsub(/\[\[PLACE_ID:[^\]]+\]\]/, "")
-      .strip
+    clean_content = clean_response(full_content)
 
     if assistant_message
       assistant_message.update!(
@@ -85,6 +109,15 @@ class TravelAssistantService
         places: recommended_places
       )
     end
+  end
+
+  def clean_response(content)
+    content
+      .gsub(/\[\[(?:PLACE_ID|CHAT_TITLE):[^\]]*\]\]/, "")
+      .sub(/\[\[(?:PLACE_ID|CHAT_TITLE):[^\]]*\z/, "")
+      .sub(/\[\[[^\]\n]*\z/, "")
+      .sub(/\[\z/, "")
+      .strip
   end
 
   def system_prompt

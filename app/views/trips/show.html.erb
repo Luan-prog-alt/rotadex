@@ -1,3 +1,4 @@
+
 <div class="trip-show-page">
 
   <div class="trip-hero">
@@ -73,12 +74,20 @@
 
           <%= link_to chat_path(chat), class: "trip-chat-card" do %>
 
-            <div class="trip-chat-icon">
-              <i class="fa-solid fa-comments"></i>
+            <% cover_image = chat.cover_image %>
+
+            <div class="trip-chat-cover">
+              <% if cover_image.present? %>
+                <%= image_tag cover_image,
+                              alt: @trip.destination,
+                              loading: "lazy" %>
+              <% else %>
+                <i class="fa-solid fa-comments"></i>
+              <% end %>
             </div>
 
             <div class="trip-chat-info">
-              <h3>Chat <%= index + 1 %></h3>
+              <h3><%= chat.title.presence || "Chat #{index + 1}" %></h3>
               <p>Continue your conversation with RotaDex</p>
             </div>
 
