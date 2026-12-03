@@ -334,3 +334,18 @@
   flex: 1;
   overflow-y: auto;
 }
+.hotel-card[data-place-id] {
+  cursor: pointer;
+  transition: box-shadow 0.2s ease;
+
+  &.is-selected {
+    box-shadow: 0 0 0 2px #22c55e;
+  }
+}
+
+.hotel-map-marker.is-selected {
+  background-color: #22c55e;
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(34, 197, 94, 0.6);
+  z-index: 10;
+}

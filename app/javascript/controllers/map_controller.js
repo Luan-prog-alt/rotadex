@@ -13,6 +13,7 @@ export default class extends Controller {
     if (!this.apiKeyValue || !this.placesValue.length) return
 
     this.markers = []
+    this.activeCategory = "all"
 
     mapboxgl.accessToken = this.apiKeyValue
 
@@ -42,6 +43,10 @@ export default class extends Controller {
         )
         .addTo(this.map)
 
+      element.addEventListener("click", () => {
+        this.highlightPlace(place.place_id)
+      })
+
       this.markers.push({
         marker: marker,
         place: place
@@ -52,7 +57,11 @@ export default class extends Controller {
   filter(event) {
     if (!this.map) return
 
-    const category = event.currentTarget.dataset.category
+    this.applyFilter(event.currentTarget.dataset.category)
+  }
+
+  applyFilter(category, fit = true) {
+    this.activeCategory = category
 
     this.filterButtonTargets.forEach(button => {
       button.setAttribute(
@@ -72,7 +81,76 @@ export default class extends Controller {
       }
     })
 
-    this.fitBounds(category)
+    if (fit) this.fitBounds(category)
+  }
+
+  focusPlace(event) {
+    if (!this.map) return
+
+    const placeId = event.detail.placeId
+
+    const selected = this.markers.find(({ place }) =>
+      place.place_id === placeId
+    )
+
+    if (!selected) return
+
+    const { marker, place } = selected
+
+    if (
+      this.activeCategory !== "all" &&
+      this.activeCategory !== place.category
+    ) {
+      this.applyFilter("all", false)
+    }
+
+    this.map.flyTo({
+      center: [place.longitude, place.latitude],
+      zoom: 15,
+      duration: 1000
+    })
+
+    this.highlightPlace(placeId, false)
+
+    if (!marker.getPopup().isOpen()) {
+      marker.togglePopup()
+    }
+  }
+
+  highlightPlace(placeId, scroll = true) {
+    if (!placeId) return
+
+    this.markers.forEach(({ marker, place }) => {
+      marker.getElement().classList.toggle(
+        "is-selected",
+        place.place_id === placeId
+      )
+
+      if (
+        place.place_id !== placeId &&
+        marker.getPopup()?.isOpen()
+      ) {
+        marker.getPopup().remove()
+      }
+    })
+
+    let selectedCard = null
+
+    document.querySelectorAll(".hotel-card[data-place-id]")
+      .forEach(card => {
+        const selected = card.dataset.placeId === placeId
+
+        card.classList.toggle("is-selected", selected)
+
+        if (selected) selectedCard = card
+      })
+
+    if (scroll && selectedCard) {
+      selectedCard.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+      })
+    }
   }
 
   fitBounds(category = "all") {

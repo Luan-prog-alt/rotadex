@@ -1,5 +1,6 @@
 <div class="map-explorer"
      data-controller="map"
+     data-action="place-card:select@window->map#focusPlace"
      data-map-api-key-value="<%= ENV['MAPBOX_API_KEY'] %>"
      data-map-places-value="<%= places.to_json %>">
 
