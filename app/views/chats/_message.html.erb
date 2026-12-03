@@ -12,22 +12,13 @@
 
       <% places = message.places || [] %>
 
-      <% hotels = places.select { |place| place["type"].to_s.downcase.include?("hotel") } %>
+      <% if places.any? %>
 
-      <% restaurants = places.select { |place| place["type"].to_s.downcase.include?("restaurant") } %>
-
-      <% if hotels.any? %>
-        <h3>Recommended Hotels</h3>
+        <h3>Recommended Places</h3>
 
         <%= render "chats/place_recommendations",
-                   places: hotels %>
-      <% end %>
+                   places: places %>
 
-      <% if restaurants.any? %>
-        <h3>Nearby Restaurants</h3>
-
-        <%= render "chats/place_recommendations",
-                   places: restaurants %>
       <% end %>
 
     <% else %>
