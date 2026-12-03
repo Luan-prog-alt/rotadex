@@ -136,7 +136,7 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 16px;
+  padding: 10px;
   background-color: #f1f5ed;
   border: 1px solid #c5d5bd;
   border-radius: 12px;
@@ -152,17 +152,28 @@
   }
 }
 
-.trip-chat-icon {
+.trip-chat-cover {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 100px;
+  height: 76px;
   flex-shrink: 0;
-  border-radius: 10px;
-  background-color: #345a43;
-  color: white;
-  font-size: 17px;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #B4CDB1;
+  color: #345a43;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  i {
+    font-size: 22px;
+    opacity: 0.6;
+  }
 }
 
 .trip-chat-info {

@@ -15,7 +15,24 @@ class TravelAssistantService
   end
 
   def reply(message)
-    generate_response(message.content, message.id)
+    first_message = @chat.messages.where(role: "user").count == 1
+
+    content = message.content
+
+    if first_message
+      content = <<~PROMPT
+        #{message.content}
+
+        Also generate a short title of 3 to 6 words
+        representing the user's main travel interest.
+
+        Write the title in the user's language.
+        Include it on a separate line using this format:
+        [[CHAT_TITLE:Your title here]]
+      PROMPT
+    end
+
+    generate_response(content, message.id)
   end
 
   private
@@ -39,13 +56,22 @@ class TravelAssistantService
 
     response = ai_chat.ask(content)
 
+    if message_id && @chat.messages.where(role: "user").count == 1
+      chat_title = response.content[/\[\[CHAT_TITLE:([^\]]+)\]\]/, 1]
+
+      @chat.update!(title: chat_title.strip.truncate(80)) if chat_title.present?
+    end
+
     place_ids = response.content.scan(/\[\[PLACE_ID:([^\]]+)\]\]/).flatten
 
     recommended_places = place_ids.filter_map do |id|
       search_tool.places.find { |place| place[:place_id] == id }
     end.uniq
 
-    clean_content = response.content.gsub(/\[\[PLACE_ID:[^\]]+\]\]/, "").strip
+    clean_content = response.content
+                            .gsub(/\[\[PLACE_ID:[^\]]+\]\]/, "")
+                            .gsub(/\[\[CHAT_TITLE:[^\]]+\]\]/, "")
+                            .strip
 
     @chat.messages.create!(
       role: "assistant",

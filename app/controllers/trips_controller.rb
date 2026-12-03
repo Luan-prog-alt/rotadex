@@ -17,6 +17,8 @@ class TripsController < ApplicationController
     @trip = current_user.trips.build(trip_params)
 
     if @trip.save
+      DestinationImageJob.perform_later(@trip.id)
+
       @chat = @trip.chats.create!(title: @trip.destination)
 
       TravelAssistantService.new(@chat).start
@@ -24,6 +26,20 @@ class TripsController < ApplicationController
       redirect_to chat_path(@chat)
     else
       render :new, status: :unprocessable_entity
+    end
+  end
+
+  def destroy
+    @trip = current_user.trips.find(params[:id])
+
+    if @trip.destroy
+      redirect_to trips_path,
+                  notice: "Trip deleted successfully.",
+                  status: :see_other
+    else
+      redirect_to trips_path,
+                  alert: "Could not delete the trip.",
+                  status: :see_other
     end
   end
 
