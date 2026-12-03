@@ -1,97 +1,16 @@
-// Pokedex layout - chat only
+// Chat screen
 
-.home-page:has(.chat-page) {
-  height: 100dvh;
-  min-height: 0;
-  padding: 16px;
+.pokedex-screen:has(.chat-page) {
   overflow: hidden;
-}
-
-.pokedex:has(.chat-page) {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto minmax(0, 1fr);
-  width: 100%;
-  max-width: 1600px;
-  height: 100%;
-  border-radius: 20px;
-
-  .pokedex-left {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    min-height: 0;
-    padding: 12px 24px;
-    border-right: none;
-    border-bottom: 2px solid $pokedex-dark-red;
-  }
-
-  .pokedex-lights {
-    position: static;
-    gap: 8px;
-
-    span {
-      width: 10px;
-      height: 10px;
-    }
-
-    .light-blue {
-      width: 32px;
-      height: 32px;
-      border-width: 3px;
-    }
-  }
-
-  .pokedex-brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-
-    i {
-      font-size: 22px;
-      margin: 0;
-    }
-
-    h1 {
-      font-size: 24px;
-      letter-spacing: 3px;
-      margin: 0;
-    }
-
-    p {
-      display: none;
-    }
-  }
-
-  .pokedex-right {
-    padding: 12px;
-    min-width: 0;
-    min-height: 0;
-  }
-
-  .pokedex-screen {
-    min-height: 0;
-    overflow: hidden;
-    border-width: 8px;
-    border-radius: 12px;
-    padding: 16px;
-  }
 
   .screen-header {
-  display: grid;
-  grid-template-columns: 1fr minmax(0, 2fr) 1fr;
-  align-items: center;
-  gap: 12px;
-  flex-shrink: 0;
-  padding-bottom: 14px;
-  font-family: $body-font;
-  font-size: 12px;
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 2fr) 1fr;
 
-  .screen-back-button {
-    visibility: visible;
-
-    &:last-child {
-      justify-self: end;
+    .screen-back-button {
+      &:last-child {
+        justify-self: end;
+      }
     }
   }
 
@@ -109,7 +28,6 @@
       margin-right: 6px;
     }
   }
-}
 }
 
 // Chat structure
@@ -269,7 +187,12 @@
   font-size: 14px;
   line-height: 1.6;
 
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     font-family: $body-font;
     font-size: 16px;
     font-weight: 700;
@@ -285,7 +208,8 @@
     margin-bottom: 0;
   }
 
-  ul, ol {
+  ul,
+  ol {
     padding-left: 20px;
   }
 
@@ -366,7 +290,7 @@
   flex-shrink: 0;
   min-width: 0;
 
-  > h3 {
+  >h3 {
     font-family: $body-font;
     font-size: 20px;
     font-weight: 700;
@@ -549,12 +473,13 @@
     text-decoration: underline;
   }
 }
+
 // Explore recommendations
 
 .explore-recommendations {
   margin-top: 20px;
 
-  > h4 {
+  >h4 {
     font-family: $body-font;
     font-size: 16px;
     font-weight: 700;
@@ -594,6 +519,7 @@
     margin-bottom: 6px;
   }
 }
+
 // Filtered cards
 
 .explore-recommendations .hotel-card[hidden] {
@@ -616,4 +542,57 @@
   border-color: #e3b341;
   box-shadow: 0 0 0 2px #e3b341;
   background-color: #fff8df;
+}
+
+// Assistant avatar
+
+.chat-message.assistant .message-author {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.assistant-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: #345a43;
+  color: #ffffff;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+// Trip information
+
+.screen-trip-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.screen-trip-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-family: $body-font;
+  font-size: 12px;
+  font-weight: 500;
+  color: $pokedex-screen-text;
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+
+  i {
+    font-size: 12px;
+  }
 }

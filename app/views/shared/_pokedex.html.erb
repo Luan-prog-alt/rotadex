@@ -10,7 +10,7 @@
       </div>
 
       <div class="pokedex-brand">
-        <i class="fa-solid fa-mountain"></i>
+        <i class="fa-solid fa-compass"></i>
         <h1>ROTADEX</h1>
         <p>Your digital travel companion</p>
       </div>
@@ -28,10 +28,45 @@
               Back to trip
             <% end %>
 
-            <h1 class="screen-trip-title">
-              <i class="fa-solid fa-location-dot"></i>
-              <%= @chat.trip.destination %>
-            </h1>
+            <div class="screen-trip-heading">
+
+              <h1 class="screen-trip-title">
+                <i class="fa-solid fa-location-dot"></i>
+                <%= @chat.trip.destination %>
+              </h1>
+
+              <div class="screen-trip-meta">
+
+                <span>
+                  <i class="fa-solid fa-calendar-days"></i>
+                  <%= @chat.trip.start_date.strftime("%b %d, %Y") %> –
+                  <%= @chat.trip.end_date.strftime("%b %d, %Y") %>
+                </span>
+
+                <span>
+                  <i class="fa-solid fa-users"></i>
+                  <%= pluralize(@chat.trip.travelers, "traveler") %>
+                </span>
+
+                <span>
+                  <i class="fa-solid fa-wallet"></i>
+                  <%= @chat.trip.currency %>
+                  <%= number_with_precision(@chat.trip.budget,
+                      precision: 2,
+                      delimiter: ",",
+                      strip_insignificant_zeros: true) %>
+                </span>
+
+              </div>
+
+            </div>
+
+          <% elsif controller_name == "trips" && action_name == "show" %>
+
+            <%= link_to trips_path, class: "screen-back-button" do %>
+              <i class="fa-solid fa-arrow-left"></i>
+              My trips
+            <% end %>
 
           <% elsif current_page?(root_path) %>
 
