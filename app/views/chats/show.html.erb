@@ -1,14 +1,23 @@
-<div class="chat-page" data-controller="chat-loading">
+<div class="chat-page"
+     data-controller="chat-loading"
+     data-action="turbo:submit-end->chat-loading#hide">
 
-  <div class="chat-header">
-    <h1>
-      <i class="fa-solid fa-location-dot"></i>
-      <%= @chat.trip.destination %>
-    </h1>
+  <div class="chat-workspace">
+
+    <section class="chat-panel">
+
+      <%= render "chats/messages", messages: @messages %>
+
+      <%= render "chats/form", chat: @chat, message: @message %>
+
+    </section>
+
+    <aside class="explore-panel">
+
+      <%= render "chats/trip_map", trip: @chat.trip %>
+
+    </aside>
+
   </div>
-
-  <%= render "chats/messages", messages: @messages %>
-
-  <%= render "chats/form", chat: @chat, message: @message %>
 
 </div>

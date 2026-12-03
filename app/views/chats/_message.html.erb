@@ -1,39 +1,22 @@
 <div class="chat-message <%= message.role %>">
 
   <span class="message-author">
-    <%= message.role == "user" ? "You" : "RotaDex" %>
+    <% if message.role == "assistant" %>
+      <span class="assistant-avatar">
+        <i class="fa-solid fa-robot"></i>
+      </span>
+      RotaDex
+    <% else %>
+      You
+    <% end %>
   </span>
 
   <div class="message-content">
 
     <% if message.role == "assistant" %>
-
       <%= markdown(message.content) %>
-
-      <% places = message.places || [] %>
-
-      <% hotels = places.select { |place| place["type"].to_s.downcase.include?("hotel") } %>
-
-      <% restaurants = places.select { |place| place["type"].to_s.downcase.include?("restaurant") } %>
-
-      <% if hotels.any? %>
-        <h3>Recommended Hotels</h3>
-
-        <%= render "chats/place_recommendations",
-                   places: hotels %>
-      <% end %>
-
-      <% if restaurants.any? %>
-        <h3>Nearby Restaurants</h3>
-
-        <%= render "chats/place_recommendations",
-                   places: restaurants %>
-      <% end %>
-
     <% else %>
-
       <%= message.content %>
-
     <% end %>
 
   </div>

@@ -1,17 +1,28 @@
 <% if places.any? %>
+
+  <% trip_places = trip.recommended_places.select do |place| %>
+    <% place["latitude"].present? && place["longitude"].present? %>
+  <% end %>
+
   <div class="hotel-recommendations">
 
     <div class="hotel-cards">
-      <% places.each_with_index do |place, index| %>
+
+      <% places.each do |place| %>
+
+        <% index = trip_places.find_index do |item| %>
+          <% (item["place_id"].presence || item["name"]) ==
+             (place["place_id"].presence || place["name"]) %>
+        <% end %>
+
         <%= render "chats/place_card",
                    place: place,
-                   number: index + 1 %>
+                   number: index.nil? ? nil : index + 1 %>
+
       <% end %>
+
     </div>
 
-    <% if places.all? { |place| place["latitude"].present? && place["longitude"].present? } %>
-      <%= render "chats/place_map", places: places %>
-    <% end %>
-
   </div>
+
 <% end %>

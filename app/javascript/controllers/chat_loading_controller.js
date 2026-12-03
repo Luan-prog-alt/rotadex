@@ -4,15 +4,25 @@ export default class extends Controller {
   static targets = ["indicator", "button"]
 
   show() {
-    this.indicatorTarget.hidden = false
-    this.buttonTarget.disabled = true
+    if (this.hasIndicatorTarget) {
+      this.indicatorTarget.hidden = false
 
-    const messages = this.indicatorTarget.parentElement
-    messages.scrollTop = messages.scrollHeight
+      const messages = this.indicatorTarget.parentElement
+      messages.scrollTop = messages.scrollHeight
+    }
+
+    if (this.hasButtonTarget) {
+      this.buttonTarget.disabled = true
+    }
   }
 
   hide() {
-    this.indicatorTarget.hidden = true
-    this.buttonTarget.disabled = false
+    if (this.hasIndicatorTarget) {
+      this.indicatorTarget.hidden = true
+    }
+
+    if (this.hasButtonTarget) {
+      this.buttonTarget.disabled = false
+    }
   }
 }

@@ -1,53 +1,76 @@
 <div class="trip-show-page">
 
-  <div class="trip-back">
-    <%= link_to "← Back to my trips", trips_path %>
-  </div>
-
   <div class="trip-hero">
-    <div>
-      <p class="trip-location">
-        <i class="fa-solid fa-location-dot"></i>
-        <%= @trip.destination %>
+
+    <h1>
+      <i class="fa-solid fa-location-dot"></i>
+      <%= @trip.destination %>
+    </h1>
+
+    <% if @trip.description.present? %>
+      <p class="trip-description">
+        <%= @trip.description %>
       </p>
+    <% end %>
 
-      <h1><%= @trip.title %></h1>
+    <div class="trip-info-grid">
 
-      <p class="trip-dates">
-        <strong><%= @trip.start_date.strftime("%b %d, %Y") %></strong>
-        –
-        <strong><%= @trip.end_date.strftime("%b %d, %Y") %></strong>
-      </p>
+      <div class="trip-info-card">
+        <i class="fa-solid fa-calendar-days"></i>
+        <span>Travel dates</span>
+        <strong>
+          <%= @trip.start_date.strftime("%b %d, %Y") %> –
+          <%= @trip.end_date.strftime("%b %d, %Y") %>
+        </strong>
+      </div>
 
-      <% if @trip.description.present? %>
-        <p class="trip-description"><%= @trip.description %></p>
-      <% end %>
+      <div class="trip-info-card">
+        <i class="fa-solid fa-users"></i>
+        <span>Travelers</span>
+        <strong>
+          <%= pluralize(@trip.travelers, "traveler") %>
+        </strong>
+      </div>
+
+      <div class="trip-info-card">
+        <i class="fa-solid fa-wallet"></i>
+        <span>Budget</span>
+        <strong>
+          <%= @trip.currency %>
+          <%= number_with_precision(@trip.budget,
+              precision: 2,
+              delimiter: ",",
+              strip_insignificant_zeros: true) %>
+        </strong>
+      </div>
+
     </div>
 
-    <%= button_to "＋ New chat",
-        trip_chats_path(@trip),
-        class: "trip-new-chat-btn" %>
   </div>
 
   <div class="trip-chats-section">
 
     <div class="trip-chats-header">
+
       <div>
         <h2>Your conversations</h2>
-        <p>Continue planning your trip with RotaDex.</p>
+        <p><%= pluralize(@trip.chats.count, "chat") %></p>
       </div>
 
-      <span class="chat-count">
-        <%= @trip.chats.count %>
-        <%= @trip.chats.count == 1 ? "chat" : "chats" %>
-      </span>
+      <%= button_to trip_chats_path(@trip),
+          class: "trip-new-chat-btn" do %>
+        <i class="fa-solid fa-plus"></i>
+        New chat
+      <% end %>
+
     </div>
 
     <div class="trip-chat-list">
 
       <% if @trip.chats.any? %>
 
-        <% @trip.chats.each do |chat| %>
+        <% @trip.chats.order(:created_at).each_with_index do |chat, index| %>
+
           <%= link_to chat_path(chat), class: "trip-chat-card" do %>
 
             <div class="trip-chat-icon">
@@ -55,15 +78,16 @@
             </div>
 
             <div class="trip-chat-info">
-              <h3><%= chat.title %></h3>
-              <p>Open conversation with RotaDex</p>
+              <h3>Chat <%= index + 1 %></h3>
+              <p>Continue your conversation with RotaDex</p>
             </div>
 
             <div class="trip-chat-arrow">
-              →
+              <i class="fa-solid fa-chevron-right"></i>
             </div>
 
           <% end %>
+
         <% end %>
 
       <% else %>

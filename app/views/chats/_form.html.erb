@@ -2,7 +2,14 @@
 
   <% if chat.messages.where(role: "user").count >= 3 %>
 
-    <p>You have reached the 3-message limit. Start a new chat to continue.</p>
+    <div class="chat-limit">
+      <p>You have reached the 3-message limit.</p>
+
+      <%= button_to "Start a new chat",
+          trip_chats_path(chat.trip),
+          method: :post,
+          class: "trip-new-chat-btn" %>
+    </div>
 
   <% else %>
 
@@ -14,9 +21,13 @@
         } do |f| %>
 
       <%= f.input :content,
-          label: false,
-          placeholder: "Ask RotaDex about your trip...",
-          input_html: { rows: 1 } %>
+              label: false,
+              placeholder: "Ask RotaDex about your trip...",
+              input_html: {
+                      rows: 1,
+                      data: {
+                      controller: "chat-input",
+                      action: "keydown->chat-input#submit"} } %>
 
       <%= f.button :button,
           class: "chat-send-button",
