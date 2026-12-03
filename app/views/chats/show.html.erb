@@ -16,9 +16,21 @@
 
   </div>
 
-  <%= render "chats/trip_map", trip: @chat.trip %>
+  <div class="chat-workspace">
 
-  <%= render "chats/messages", messages: @messages %>
+    <section class="chat-panel">
+
+      <%= render "chats/messages", messages: @messages %>
+
+    </section>
+
+    <aside class="explore-panel">
+
+      <%= render "chats/trip_map", trip: @chat.trip %>
+
+    </aside>
+
+  </div>
 
   <%= render "chats/form", chat: @chat, message: @message %>
 

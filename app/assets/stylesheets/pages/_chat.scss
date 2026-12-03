@@ -1,8 +1,91 @@
-// Screen adjustments - chat only
+// Pokedex layout - chat only
 
-.pokedex-screen:has(.chat-page) {
-  overflow: hidden;
+.home-page:has(.chat-page) {
+  height: 100dvh;
+  min-height: 0;
   padding: 16px;
+  overflow: hidden;
+}
+
+.pokedex:has(.chat-page) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  width: 100%;
+  max-width: 1600px;
+  height: 100%;
+  border-radius: 20px;
+
+  .pokedex-left {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 0;
+    padding: 12px 24px;
+    border-right: none;
+    border-bottom: 2px solid $pokedex-dark-red;
+  }
+
+  .pokedex-lights {
+    position: static;
+    gap: 8px;
+
+    span {
+      width: 10px;
+      height: 10px;
+    }
+
+    .light-blue {
+      width: 32px;
+      height: 32px;
+      border-width: 3px;
+    }
+  }
+
+  .pokedex-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    i {
+      font-size: 22px;
+      margin: 0;
+    }
+
+    h1 {
+      font-size: 24px;
+      letter-spacing: 3px;
+      margin: 0;
+    }
+
+    p {
+      display: none;
+    }
+  }
+
+  .pokedex-right {
+    padding: 12px;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .pokedex-screen {
+    min-height: 0;
+    overflow: hidden;
+    border-width: 8px;
+    border-radius: 12px;
+    padding: 16px;
+  }
+
+  .screen-header {
+    flex-shrink: 0;
+    padding-bottom: 8px;
+    font-size: 12px;
+
+    > .screen-back-button:first-child {
+      visibility: hidden;
+    }
+  }
 }
 
 // Chat structure
@@ -17,23 +100,80 @@
   font-family: $body-font;
 }
 
+.chat-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  gap: 20px;
+  padding-top: 16px;
+
+  &:not(:has(.map-explorer)) {
+    grid-template-columns: minmax(0, 1fr);
+
+    .explore-panel {
+      display: none;
+    }
+  }
+}
+
+// Chat panel
+
+.chat-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+// Explore panel
+
+.explore-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-left: 20px;
+  border-left: 1px solid rgba(48, 79, 54, 0.2);
+
+  scrollbar-width: thin;
+  scrollbar-color: #718b70 transparent;
+}
+
 // Header
 
 .chat-header {
   flex-shrink: 0;
-  padding: 12px 0;
+  padding: 8px 0 12px;
   border-bottom: 1px solid rgba(48, 79, 54, 0.2);
 
   h1 {
     font-family: $body-font;
     font-size: 20px;
     font-weight: 700;
-    margin: 0;
+    margin: 8px 0 0;
+    text-transform: capitalize;
   }
 
   i {
     font-size: 16px;
     margin-right: 6px;
+  }
+}
+
+.chat-back-link {
+  color: #345a43;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    color: #203824;
   }
 }
 
@@ -47,7 +187,7 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
-  padding: 16px 8px;
+  padding: 8px 8px 16px 0;
 
   scrollbar-width: thin;
   scrollbar-color: #718b70 transparent;
@@ -69,8 +209,8 @@
 // Message bubbles
 
 .chat-message {
-  padding: 14px 18px;
-  max-width: 90%;
+  padding: 14px 16px;
+  max-width: 95%;
   min-width: 0;
   flex-shrink: 0;
   overflow-wrap: anywhere;
@@ -87,7 +227,7 @@
     background-color: #345a43;
     color: #ffffff;
     border-radius: 18px 4px 18px 18px;
-    max-width: 80%;
+    max-width: 85%;
   }
 }
 
@@ -147,6 +287,8 @@
   flex-shrink: 0;
   padding-top: 12px;
   border-top: 1px solid rgba(48, 79, 54, 0.2);
+  width: 100%;
+  margin-top: 12px;
 
   form {
     display: flex;
@@ -194,16 +336,101 @@
   }
 }
 
-// Hotel recommendations
+// Explore map
+
+#trip_map {
+  flex-shrink: 0;
+  min-width: 0;
+
+  > h3 {
+    font-family: $body-font;
+    font-size: 20px;
+    font-weight: 700;
+    color: #263e2b;
+    text-transform: capitalize;
+    margin: 0 0 14px;
+  }
+}
+
+.map-explorer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+// Map filters
+
+.map-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.map-filter-button {
+  padding: 7px 12px;
+  background-color: #e8f0e3;
+  color: #345a43;
+  border: 1px solid #92af94;
+  border-radius: 20px;
+  font-family: $body-font;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+
+  &:hover {
+    background-color: #d1e2cf;
+  }
+
+  &[aria-pressed="true"] {
+    background-color: #345a43;
+    border-color: #345a43;
+    color: white;
+  }
+}
+
+// Map canvas
+
+.hotel-map {
+  width: 100%;
+  height: 280px;
+  min-height: 280px;
+  border: 1px solid #92af94;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+// Map markers
+
+.hotel-map-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  background-color: #345a43;
+  color: white;
+  border: 2px solid white;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+
+  &.is-selected {
+    background-color: #22c55e;
+    color: white;
+    box-shadow: 0 0 12px rgba(34, 197, 94, 0.6);
+    z-index: 10;
+  }
+}
+
+// Place recommendations
 
 .hotel-recommendations {
-  display: grid;
-  grid-template-columns: 45% minmax(0, 1fr);
-  align-items: start;
-  gap: 16px;
-  margin-top: 16px;
   width: 100%;
-  overflow: visible;
+  margin-top: 16px;
 }
 
 .hotel-cards {
@@ -213,7 +440,7 @@
   min-width: 0;
 }
 
-// Hotel cards
+// Place cards
 
 .hotel-card {
   background-color: #f1f5ed;
@@ -222,12 +449,22 @@
   overflow: hidden;
   transition: 0.2s ease;
 
+  &[data-place-id] {
+    cursor: pointer;
+  }
+
   &:hover {
     border-color: #345a43;
     box-shadow: 0 4px 12px rgba(38, 62, 43, 0.15);
   }
 
+  &.is-selected {
+    border-color: #22c55e;
+    box-shadow: 0 0 0 2px #22c55e;
+  }
+
   .hotel-card-image {
+    display: block;
     width: 100%;
     max-width: none;
     height: 110px;
@@ -241,6 +478,7 @@
   padding: 12px;
 
   h3 {
+    font-family: $body-font;
     font-size: 14px;
     font-weight: 700;
     color: #263e2b;
@@ -251,6 +489,7 @@
 .hotel-card-rating {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 5px;
   font-size: 12px;
   margin-bottom: 8px;
@@ -285,67 +524,4 @@
   &:hover {
     text-decoration: underline;
   }
-}
-
-// Hotel map
-
-.hotel-map {
-  width: 100%;
-  height: 300px;
-  border: 1px solid #c5d5bd;
-  border-radius: 12px;
-  overflow: hidden;
-
-  &.mapboxgl-map {
-    position: sticky;
-    top: 8px;
-    align-self: start;
-  }
-}
-
-// Map markers
-
-.hotel-map-marker {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  background-color: #345a43;
-  color: white;
-  border: 2px solid white;
-  border-radius: 50%;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-}
-#trip_map {
-  flex-shrink: 0;
-
-  .hotel-map {
-    height: 180px;
-    min-height: 180px;
-  }
-}
-
-.chat-messages {
-  min-height: 0;
-  flex: 1;
-  overflow-y: auto;
-}
-.hotel-card[data-place-id] {
-  cursor: pointer;
-  transition: box-shadow 0.2s ease;
-
-  &.is-selected {
-    box-shadow: 0 0 0 2px #22c55e;
-  }
-}
-
-.hotel-map-marker.is-selected {
-  background-color: #22c55e;
-  color: #ffffff;
-  box-shadow: 0 0 12px rgba(34, 197, 94, 0.6);
-  z-index: 10;
 }
