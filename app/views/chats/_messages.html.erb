@@ -1,4 +1,7 @@
-<div class="chat-messages" id="messages" data-controller="auto-scroll">
+<div class="chat-messages"
+     id="messages"
+     data-controller="auto-scroll"
+     data-action="turbo:before-stream-render->chat-loading#hideWhenStreaming">
 
   <% if messages.empty? %>
     <p>No messages yet.</p>
@@ -7,7 +10,9 @@
   <% messages.each do |message| %>
     <%= render "chats/message", message: message %>
   <% end %>
+
   <div data-chat-loading-target="indicator" hidden>
-  RotaDex is thinking...
+    RotaDex is thinking...
   </div>
+
 </div>

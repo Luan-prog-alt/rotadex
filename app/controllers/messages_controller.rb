@@ -15,7 +15,28 @@ class MessagesController < ApplicationController
     @message.role = "user"
 
     if @message.save
-      TravelAssistantService.new(@chat).reply(@message)
+      # Show the user's message immediately
+      Turbo::StreamsChannel.broadcast_append_to(
+        @chat,
+        target: "messages",
+        partial: "chats/message",
+        locals: { message: @message }
+      )
+
+      # Create an empty assistant message that will be filled progressively
+      @assistant_message = @chat.messages.create(
+        role: "assistant",
+        content: ""
+      )
+
+      Turbo::StreamsChannel.broadcast_append_to(
+        @chat,
+        target: "messages",
+        partial: "chats/message",
+        locals: { message: @assistant_message }
+      )
+
+      TravelAssistantService.new(@chat).reply(@message, @assistant_message)
 
       respond_to do |format|
         format.html { redirect_to chat_path(@chat) }

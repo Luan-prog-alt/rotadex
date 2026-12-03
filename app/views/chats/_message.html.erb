@@ -1,4 +1,4 @@
-<div class="chat-message <%= message.role %>">
+<div id="<%= dom_id(message) %>" class="chat-message <%= message.role %>">
 
   <span class="message-author">
     <% if message.role == "assistant" %>

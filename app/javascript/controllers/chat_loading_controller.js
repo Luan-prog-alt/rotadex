@@ -25,4 +25,10 @@ export default class extends Controller {
       this.buttonTarget.disabled = false
     }
   }
+
+  hideWhenStreaming(event) {
+    if (event.target.closest(".chat-message.assistant")) {
+      this.hide()
+    }
+  }
 }

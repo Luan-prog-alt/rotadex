@@ -14,13 +14,13 @@ class TravelAssistantService
     )
   end
 
-  def reply(message)
-    generate_response(message.content, message.id)
+  def reply(message, assistant_message)
+    generate_response(message.content, message.id, assistant_message)
   end
 
   private
 
-  def generate_response(content, message_id = nil)
+  def generate_response(content, message_id = nil, assistant_message = nil)
     search_tool = TravelSearchTool.new
 
     ai_chat = RubyLLM.chat
@@ -37,21 +37,54 @@ class TravelAssistantService
       )
     end
 
-    response = ai_chat.ask(content)
+    full_content = ""
 
-    place_ids = response.content.scan(/\[\[PLACE_ID:([^\]]+)\]\]/).flatten
+    ai_chat.ask(content) do |chunk|
+      next if chunk.content.blank?
+
+      full_content += chunk.content
+
+      if assistant_message
+        assistant_message.update_column(:content, full_content)
+
+        Turbo::StreamsChannel.broadcast_replace_to(
+          @chat,
+          target: ActionView::RecordIdentifier.dom_id(assistant_message),
+          partial: "chats/message",
+          locals: { message: assistant_message }
+        )
+      end
+    end
+
+    place_ids = full_content.scan(/\[\[PLACE_ID:([^\]]+)\]\]/).flatten
 
     recommended_places = place_ids.filter_map do |id|
       search_tool.places.find { |place| place[:place_id] == id }
     end.uniq
 
-    clean_content = response.content.gsub(/\[\[PLACE_ID:[^\]]+\]\]/, "").strip
+    clean_content = full_content
+      .gsub(/\[\[PLACE_ID:[^\]]+\]\]/, "")
+      .strip
 
-    @chat.messages.create!(
-      role: "assistant",
-      content: clean_content,
-      places: recommended_places
-    )
+    if assistant_message
+      assistant_message.update!(
+        content: clean_content,
+        places: recommended_places
+      )
+
+      Turbo::StreamsChannel.broadcast_replace_to(
+        @chat,
+        target: ActionView::RecordIdentifier.dom_id(assistant_message),
+        partial: "chats/message",
+        locals: { message: assistant_message }
+      )
+    else
+      @chat.messages.create!(
+        role: "assistant",
+        content: clean_content,
+        places: recommended_places
+      )
+    end
   end
 
   def system_prompt
