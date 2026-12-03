@@ -14,7 +14,7 @@ class TravelAssistantService
     )
   end
 
-  def reply(message)
+  def reply(message, assistant_message)
     first_message = @chat.messages.where(role: "user").count == 1
 
     content = message.content
@@ -32,12 +32,12 @@ class TravelAssistantService
       PROMPT
     end
 
-    generate_response(content, message.id)
+    generate_response(content, message.id, assistant_message)
   end
 
   private
 
-  def generate_response(content, message_id = nil)
+  def generate_response(content, message_id = nil, assistant_message = nil)
     search_tool = TravelSearchTool.new
 
     ai_chat = RubyLLM.chat
@@ -46,6 +46,7 @@ class TravelAssistantService
 
     messages = @chat.messages.order(:created_at, :id)
     messages = messages.where.not(id: message_id) if message_id
+    messages = messages.where.not(id: assistant_message.id) if assistant_message
 
     messages.each do |message|
       ai_chat.add_message(
@@ -54,30 +55,69 @@ class TravelAssistantService
       )
     end
 
-    response = ai_chat.ask(content)
+    full_content = ""
+
+    ai_chat.ask(content) do |chunk|
+      next if chunk.content.blank?
+
+      full_content += chunk.content
+
+      if assistant_message
+        visible_content = clean_response(full_content)
+
+        assistant_message.update_column(:content, visible_content)
+
+        Turbo::StreamsChannel.broadcast_replace_to(
+          @chat,
+          target: ActionView::RecordIdentifier.dom_id(assistant_message),
+          partial: "chats/message",
+          locals: { message: assistant_message }
+        )
+      end
+    end
 
     if message_id && @chat.messages.where(role: "user").count == 1
-      chat_title = response.content[/\[\[CHAT_TITLE:([^\]]+)\]\]/, 1]
+      chat_title = full_content[/\[\[CHAT_TITLE:([^\]]+)\]\]/, 1]
 
       @chat.update!(title: chat_title.strip.truncate(80)) if chat_title.present?
     end
 
-    place_ids = response.content.scan(/\[\[PLACE_ID:([^\]]+)\]\]/).flatten
+    place_ids = full_content.scan(/\[\[PLACE_ID:([^\]]+)\]\]/).flatten
 
     recommended_places = place_ids.filter_map do |id|
       search_tool.places.find { |place| place[:place_id] == id }
     end.uniq
 
-    clean_content = response.content
-                            .gsub(/\[\[PLACE_ID:[^\]]+\]\]/, "")
-                            .gsub(/\[\[CHAT_TITLE:[^\]]+\]\]/, "")
-                            .strip
+    clean_content = clean_response(full_content)
 
-    @chat.messages.create!(
-      role: "assistant",
-      content: clean_content,
-      places: recommended_places
-    )
+    if assistant_message
+      assistant_message.update!(
+        content: clean_content,
+        places: recommended_places
+      )
+
+      Turbo::StreamsChannel.broadcast_replace_to(
+        @chat,
+        target: ActionView::RecordIdentifier.dom_id(assistant_message),
+        partial: "chats/message",
+        locals: { message: assistant_message }
+      )
+    else
+      @chat.messages.create!(
+        role: "assistant",
+        content: clean_content,
+        places: recommended_places
+      )
+    end
+  end
+
+  def clean_response(content)
+    content
+      .gsub(/\[\[(?:PLACE_ID|CHAT_TITLE):[^\]]*\]\]/, "")
+      .sub(/\[\[(?:PLACE_ID|CHAT_TITLE):[^\]]*\z/, "")
+      .sub(/\[\[[^\]\n]*\z/, "")
+      .sub(/\[\z/, "")
+      .strip
   end
 
   def system_prompt

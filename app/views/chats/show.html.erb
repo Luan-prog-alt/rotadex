@@ -2,6 +2,8 @@
      data-controller="chat-loading"
      data-action="turbo:submit-end->chat-loading#hide">
 
+  <%= turbo_stream_from @chat %>
+
   <div class="chat-workspace">
 
     <section class="chat-panel">
