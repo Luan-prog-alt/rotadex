@@ -5,7 +5,16 @@ class FlightsController < ApplicationController
   def index
     @from = params[:from].to_s.strip.upcase
     @to = params[:to].to_s.strip.upcase
-    @searched = @from.present? && @to.present?
+
+    @flight_search_ready =
+      @trip.dates_defined? &&
+      @trip.travelers.present? &&
+      @trip.currency.present?
+
+    @searched =
+      @flight_search_ready &&
+      @from.present? &&
+      @to.present?
 
     @flights =
       if @searched
@@ -14,7 +23,8 @@ class FlightsController < ApplicationController
         []
       end
   end
-    def create
+
+  def create
     saved_place = @trip.saved_places.find_or_initialize_by(
       place_id: flight_params[:place_id]
     )
@@ -42,13 +52,14 @@ class FlightsController < ApplicationController
                     status: :see_other
     end
   end
+
   private
 
   def set_trip
     @trip = current_user.trips.find(params[:trip_id])
   end
-  
-    def flight_params
+
+  def flight_params
     params.require(:flight).permit(
       :place_id, :name, :details, :price, :thumbnail, :link
     )
