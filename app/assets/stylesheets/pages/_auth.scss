@@ -3,32 +3,45 @@
   max-width: 420px;
   margin: auto;
   padding: 32px 16px;
-  color: $pokedex-screen-text;
+  color: $rota-text;
 
   h2 {
     font-family: $headers-font;
     font-size: 24px;
     text-align: center;
     margin-bottom: 32px;
+    color: $rota-text;
   }
 
   .form-label {
     font-weight: 600;
     margin-bottom: 8px;
+    color: $rota-text;
   }
 
   .form-control {
-    background-color: #D8E8D5;
-    border: 2px solid $pokedex-screen-text;
+    background-color: $rota-surface;
+    border: 1px solid $rota-border;
     border-radius: 6px;
-    color: $pokedex-screen-text;
+    color: $rota-text;
     padding: 12px;
+    transition: border-color 0.2s ease,
+      box-shadow 0.2s ease;
+
+    &::placeholder {
+      color: $rota-text-muted;
+      opacity: 0.8;
+    }
 
     &:focus {
-      background-color: #E4EFE1;
-      border-color: $pokedex-screen-text;
-      box-shadow: none;
-      outline: 2px solid $pokedex-screen-text;
+      background-color: $rota-surface;
+      border-color: $rota-primary;
+      box-shadow: 0 0 0 3px rgba($rota-primary, 0.1);
+      outline: none;
+    }
+
+    &.is-invalid {
+      border-color: $rota-danger;
     }
   }
 
@@ -55,22 +68,34 @@
     border: none;
     padding: 0;
 
-    color: $pokedex-screen-text;
+    color: $rota-text-muted;
     font-size: 18px;
     cursor: pointer;
-    transition: opacity 0.2s ease;
+    transition: color 0.2s ease;
 
     &:hover {
-      opacity: 0.65;
+      color: $rota-primary;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $rota-primary;
+      outline-offset: 3px;
+      border-radius: 3px;
     }
   }
 
   .form-check-input {
-    border-color: $pokedex-screen-text;
+    background-color: $rota-surface;
+    border-color: $rota-text-muted;
 
     &:checked {
-      background-color: $pokedex-screen-text;
-      border-color: $pokedex-screen-text;
+      background-color: $rota-primary;
+      border-color: $rota-primary;
+    }
+
+    &:focus {
+      border-color: $rota-primary;
+      box-shadow: 0 0 0 3px rgba($rota-primary, 0.1);
     }
   }
 
@@ -88,11 +113,13 @@
   text-align: center;
 
   a {
-    color: $pokedex-screen-text;
+    color: $rota-primary;
     font-size: 14px;
+    font-weight: 500;
     text-decoration: none;
 
     &:hover {
+      color: $rota-primary-dark;
       text-decoration: underline;
     }
   }

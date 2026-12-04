@@ -1,6 +1,5 @@
-// Define variables for your color scheme
+// Default colors
 
-// For example:
 $red: #FD1015;
 $blue: #0D6EFD;
 $yellow: #FFC65A;
@@ -9,10 +8,48 @@ $green: #1EDD88;
 $gray: #0E0000;
 $light-gray: #F4F4F4;
 
-// Rota - Pokédex palette
-$pokedex-red: #D7353B;
-$pokedex-dark-red: #B9252D;
-$pokedex-black: #242B33;
-$pokedex-cream: #F4F1E8;
-$pokedex-green: #B3D5B8;
-$pokedex-screen-text: #304F36;
+// RotaDex - Tropical Family
+
+$rota-primary: #A94B35;
+$rota-primary-dark: #843B29;
+$rota-secondary: #84A98C;
+$rota-accent: #EFC65B;
+
+// Surfaces
+
+$rota-shell: #A94B35;
+$rota-shell-dark: #843B29;
+$rota-background: #FFF9ED;
+$rota-screen: #FFF9ED;
+$rota-surface: #FFFFFF;
+$rota-surface-alt: #DDE8CB;
+$rota-hero: #DDE8CB;
+
+// Typography
+
+$rota-text: #354B3B;
+$rota-text-muted: #667567;
+
+// Borders
+
+$rota-border: #E4DAC7;
+
+// Glass light
+
+$rota-glass-light: #A8D391;
+$rota-glass-dark: #41684A;
+
+// Semantic colors
+
+$rota-success: #417A50;
+$rota-danger: #B54438;
+$rota-warning: #EFC65B;
+
+// Legacy Pokedex variables
+
+$pokedex-red: $rota-shell;
+$pokedex-dark-red: $rota-shell-dark;
+$pokedex-black: $rota-text;
+$pokedex-cream: $rota-screen;
+$pokedex-green: $rota-screen;
+$pokedex-screen-text: $rota-text;

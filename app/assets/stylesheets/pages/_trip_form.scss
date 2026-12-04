@@ -3,7 +3,7 @@
   max-width: 580px;
   margin: auto;
   padding: 12px 16px;
-  color: $pokedex-screen-text;
+  color: $rota-text;
 
   h2 {
     font-family: $headers-font;
@@ -11,26 +11,39 @@
     text-align: center;
     line-height: 1.6;
     margin-bottom: 16px;
+    color: $rota-text;
   }
 
   .form-label {
     font-weight: 600;
     margin-bottom: 6px;
+    color: $rota-text;
   }
 
   .form-control,
   .form-select,
   input[type="date"] {
-    background-color: #D8E8D5;
-    border: 2px solid $pokedex-screen-text;
+    background-color: $rota-surface;
+    border: 1px solid $rota-border;
     border-radius: 6px;
-    color: $pokedex-screen-text;
+    color: $rota-text;
     padding: 10px 12px;
+    transition: border-color 0.2s ease,
+      box-shadow 0.2s ease;
+
+    &::placeholder {
+      color: $rota-text-muted;
+      opacity: 0.8;
+    }
 
     &:focus {
-      background-color: #E4EFE1;
-      border-color: $pokedex-screen-text;
-      box-shadow: none;
+      background-color: $rota-surface;
+      border-color: $rota-primary;
+      box-shadow: 0 0 0 3px rgba($rota-primary, 0.1);
+    }
+
+    &.is-invalid {
+      border-color: $rota-danger;
     }
   }
 }
