@@ -11,6 +11,11 @@ class FlightSearchService
 
   def call
     return [] unless valid_codes?
+    return [] unless @trip.dates_defined?
+    return [] unless @trip.travelers.present?
+    return [] unless @trip.currency.present?
+    return [] if @trip.end_date < @trip.start_date
+    return [] if @trip.start_date < Date.current
 
     results = client.search(
       departure_id: @from,
@@ -27,11 +32,10 @@ class FlightSearchService
       return []
     end
 
-        link = results.dig(:search_metadata, :google_flights_url)
+    link = results.dig(:search_metadata, :google_flights_url)
     flights = Array(results[:best_flights]) + Array(results[:other_flights])
 
     flights.first(8).map { |flight| build_flight(flight, link) }
-
   rescue StandardError => e
     Rails.logger.warn("Flight search failed: #{e.class}: #{e.message}")
     []
@@ -39,7 +43,7 @@ class FlightSearchService
 
   private
 
-    def build_flight(flight, link)
+  def build_flight(flight, link)
     legs = Array(flight[:flights])
     first_leg = legs.first || {}
 
@@ -80,7 +84,7 @@ class FlightSearchService
 
     stops == 1 ? "1 stop" : "#{stops} stops"
   end
-  
+
   def valid_codes?
     [@from, @to].all? { |code| code.match?(/\A[A-Z]{3}\z/) }
   end

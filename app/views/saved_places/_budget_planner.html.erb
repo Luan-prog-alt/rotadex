@@ -8,7 +8,7 @@
   "other" => ["Other", "fa-location-dot"]
 } %>
 
-<% used_percentage = @trip.budget.positive? ?
+<% used_percentage = @trip.budget_defined? ?
     (@trip.planned_expenses / @trip.budget * 100).to_f : 0 %>
 
 <section class="budget-planner-panel" id="budget_planner">
@@ -20,118 +20,143 @@
 
   <div class="budget-planner-content">
 
-    <div class="budget-overview">
+    <% unless @trip.budget_defined? %>
 
-      <div class="budget-overview-heading">
-        <span>Budget used</span>
-        <strong>
-          <%= @trip.budget.positive? ?
-              "#{number_with_precision(used_percentage, precision: 1)}%" : "N/A" %>
-        </strong>
-      </div>
+      <div class="budget-planner-empty">
+        <i class="fa-solid fa-wallet"></i>
 
-      <div class="budget-progress-track">
-        <div
-          class="budget-progress-fill <%= 'is-over-budget' if @trip.over_budget? %>"
-          style="width: <%= used_percentage.clamp(0, 100) %>%">
-        </div>
-      </div>
+        <h3>Your budget is not defined yet</h3>
 
-      <div class="budget-overview-footer">
-        <span>
-          <%= @trip.currency %>
-          <%= number_with_precision(@trip.planned_expenses,
-              precision: 2, delimiter: ",") %> planned
-        </span>
-
-        <span>
-          <%= @trip.currency %>
-          <%= number_with_precision(@trip.budget,
-              precision: 2, delimiter: ",") %> total
-        </span>
-      </div>
-
-      <% if @trip.over_budget? %>
-        <p class="budget-over-limit">
-          <i class="fa-solid fa-triangle-exclamation"></i>
-          Your planned expenses exceed your budget.
+        <p>
+          Keep exploring and saving your favorite places.
+          You can start planning your expenses once your
+          trip budget is defined.
         </p>
-      <% end %>
+      </div>
 
-    </div>
+    <% else %>
 
-    <div class="budget-breakdown">
+      <div class="budget-overview">
 
-      <h3>Expense breakdown</h3>
+        <div class="budget-overview-heading">
+          <span>Budget used</span>
 
-      <% categories.each do |category, (label, icon)| %>
+          <strong>
+            <%= number_with_precision(used_percentage,
+                precision: 1) %>%
+          </strong>
+        </div>
 
-        <% places = planned_places.select { |place| place.category == category } %>
-        <% next if places.empty? %>
-        <% subtotal = places.sum { |place| place.estimated_cost || 0 } %>
+        <div class="budget-progress-track">
+          <div
+            class="budget-progress-fill <%= 'is-over-budget' if @trip.over_budget? %>"
+            style="width: <%= used_percentage.clamp(0, 100) %>%">
+          </div>
+        </div>
 
-        <div class="budget-category-card">
+        <div class="budget-overview-footer">
 
-          <div class="budget-category-header">
+          <span>
+            <%= @trip.currency %>
+            <%= number_with_precision(@trip.planned_expenses,
+                precision: 2, delimiter: ",") %> planned
+          </span>
 
-            <div class="budget-category-title">
-              <i class="fa-solid <%= icon %>"></i>
+          <span>
+            <%= @trip.currency %>
+            <%= number_with_precision(@trip.budget,
+                precision: 2, delimiter: ",") %> total
+          </span>
 
-              <div>
-                <h4><%= label %></h4>
-                <span><%= pluralize(places.size, "place") %></span>
+        </div>
+
+        <% if @trip.over_budget? %>
+          <p class="budget-over-limit">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            Your planned expenses exceed your budget.
+          </p>
+        <% end %>
+
+      </div>
+
+      <div class="budget-breakdown">
+
+        <h3>Expense breakdown</h3>
+
+        <% categories.each do |category, (label, icon)| %>
+
+          <% places = planned_places.select { |place| place.category == category } %>
+          <% next if places.empty? %>
+          <% subtotal = places.sum { |place| place.estimated_cost || 0 } %>
+
+          <div class="budget-category-card">
+
+            <div class="budget-category-header">
+
+              <div class="budget-category-title">
+                <i class="fa-solid <%= icon %>"></i>
+
+                <div>
+                  <h4><%= label %></h4>
+                  <span><%= pluralize(places.size, "place") %></span>
+                </div>
               </div>
+
+              <strong>
+                <%= @trip.currency %>
+                <%= number_with_precision(subtotal,
+                    precision: 2, delimiter: ",") %>
+              </strong>
+
             </div>
 
-            <strong>
-              <%= @trip.currency %>
-              <%= number_with_precision(subtotal,
-                  precision: 2, delimiter: ",") %>
-            </strong>
+            <% places.each do |place| %>
+
+              <div class="budget-expense-row">
+
+                <span><%= place.name %></span>
+
+                <% if place.estimated_cost.present? %>
+
+                  <strong>
+                    <%= @trip.currency %>
+                    <%= number_with_precision(place.estimated_cost,
+                        precision: 2, delimiter: ",") %>
+                  </strong>
+
+                <% else %>
+
+                  <span class="budget-price-pending">
+                    Price pending
+                  </span>
+
+                <% end %>
+
+              </div>
+
+            <% end %>
 
           </div>
 
-          <% places.each do |place| %>
+        <% end %>
 
-            <div class="budget-expense-row">
+      </div>
 
-              <span><%= place.name %></span>
-
-              <% if place.estimated_cost.present? %>
-                <strong>
-                  <%= @trip.currency %>
-                  <%= number_with_precision(place.estimated_cost,
-                      precision: 2, delimiter: ",") %>
-                </strong>
-              <% else %>
-                <span class="budget-price-pending">
-                  Price pending
-                </span>
-              <% end %>
-
-            </div>
-
-          <% end %>
-
-        </div>
-
+      <% if @trip.unpriced_places_count.positive? %>
+        <p class="budget-warning">
+          <i class="fa-solid fa-circle-info"></i>
+          Some planned expenses have no price.
+          Your remaining budget is provisional.
+        </p>
       <% end %>
 
-    </div>
+      <% if planned_places.empty? %>
+        <div class="budget-planner-empty">
+          <i class="fa-solid fa-wallet"></i>
+          <p>Include your saved places in the budget to start planning.</p>
+        </div>
+      <% end %>
 
-    <% if @trip.unpriced_places_count.positive? %>
-      <p class="budget-warning">
-        <i class="fa-solid fa-circle-info"></i>
-        Some planned expenses have no price.
-        Your remaining budget is provisional.
-      </p>
-    <% end %>
-
-    <% if planned_places.empty? %>
-      <div class="budget-planner-empty">
-        <i class="fa-solid fa-wallet"></i>
-        <p>Include your saved places in the budget to start planning.</p>
-      </div>
     <% end %>
 
   </div>

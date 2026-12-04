@@ -1,30 +1,53 @@
 class Trip < ApplicationRecord
   belongs_to :user
+
   has_many :chats, dependent: :destroy
   has_many :messages, through: :chats
   has_many :saved_places, dependent: :destroy
   has_many :trip_memories, dependent: :destroy
 
-  validates :destination, :start_date, :end_date, presence: true
+  validates :destination, presence: true
 
   validates :travelers, numericality: {
     only_integer: true,
     greater_than: 0
-  }
+  }, allow_nil: true
 
   validates :budget, numericality: {
     greater_than: 0
-  }
+  }, allow_nil: true
 
   validates :currency, inclusion: {
     in: %w[USD BRL EUR GBP CAD AUD JPY CHF MXN]
-  }, allow_nil: true, on: :update
+  }, allow_nil: true
 
-  validates :currency, inclusion: {
-    in: %w[USD BRL EUR GBP CAD AUD JPY CHF MXN]
-  }, on: :create
+  validates :start_date,
+            :end_date,
+            :travelers,
+            :budget,
+            :currency,
+            presence: true,
+            on: :complete_trip
 
   validate :valid_trip_dates
+
+  def draft?
+    [
+      start_date,
+      end_date,
+      travelers,
+      budget,
+      currency
+    ].any?(&:blank?)
+  end
+
+  def dates_defined?
+    start_date.present? && end_date.present?
+  end
+
+  def budget_defined?
+    budget.present? && currency.present?
+  end
 
   def recommended_places
     messages
@@ -45,6 +68,8 @@ class Trip < ApplicationRecord
   end
 
   def remaining_budget
+    return nil unless budget_defined?
+
     budget - planned_expenses
   end
 
@@ -56,6 +81,8 @@ class Trip < ApplicationRecord
   end
 
   def over_budget?
+    return false unless budget_defined?
+
     remaining_budget.negative?
   end
 

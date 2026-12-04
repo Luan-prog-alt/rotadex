@@ -3,30 +3,45 @@
   <div class="trip-info-card">
     <i class="fa-solid fa-wallet"></i>
     <span>Total budget</span>
+
     <strong>
-      <%= @trip.currency %>
-      <%= number_with_precision(@trip.budget,
-          precision: 2, delimiter: ",") %>
+      <% if @trip.budget_defined? %>
+        <%= @trip.currency %>
+        <%= number_with_precision(@trip.budget,
+            precision: 2, delimiter: ",") %>
+      <% else %>
+        Not defined yet
+      <% end %>
     </strong>
   </div>
 
   <div class="trip-info-card">
     <i class="fa-solid fa-receipt"></i>
     <span>Planned expenses</span>
+
     <strong>
-      <%= @trip.currency %>
-      <%= number_with_precision(@trip.planned_expenses,
-          precision: 2, delimiter: ",") %>
+      <% if @trip.budget_defined? %>
+        <%= @trip.currency %>
+        <%= number_with_precision(@trip.planned_expenses,
+            precision: 2, delimiter: ",") %>
+      <% else %>
+        Not calculated yet
+      <% end %>
     </strong>
   </div>
 
   <div class="trip-info-card <%= 'over-budget' if @trip.over_budget? %>">
     <i class="fa-solid fa-piggy-bank"></i>
     <span>Remaining budget</span>
+
     <strong>
-      <%= @trip.currency %>
-      <%= number_with_precision(@trip.remaining_budget,
-          precision: 2, delimiter: ",") %>
+      <% if @trip.budget_defined? %>
+        <%= @trip.currency %>
+        <%= number_with_precision(@trip.remaining_budget,
+            precision: 2, delimiter: ",") %>
+      <% else %>
+        Not calculated yet
+      <% end %>
     </strong>
   </div>
 

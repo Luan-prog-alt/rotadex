@@ -19,6 +19,10 @@ class PlacePricingService
   private
 
   def search_hotel
+    return nil unless @trip.dates_defined?
+    return nil unless @trip.travelers.present?
+    return nil unless @trip.currency.present?
+
     return nil if @trip.start_date < Date.current
     return nil if @trip.end_date <= @trip.start_date
 

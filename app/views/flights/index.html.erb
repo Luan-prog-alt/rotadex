@@ -6,131 +6,200 @@
       <h2>Search flights</h2>
 
       <p>
-        <%= @trip.start_date.strftime("%b %-d") %> –
-        <%= @trip.end_date.strftime("%b %-d, %Y") %>
-        · <%= pluralize(@trip.travelers, "traveler") %>
+        <% if @trip.dates_defined? %>
+          <%= @trip.start_date.strftime("%b %-d") %> –
+          <%= @trip.end_date.strftime("%b %-d, %Y") %>
+        <% else %>
+          Flexible dates
+        <% end %>
+
+        ·
+
+        <% if @trip.travelers.present? %>
+          <%= pluralize(@trip.travelers, "traveler") %>
+        <% else %>
+          Travelers not defined
+        <% end %>
       </p>
     </div>
 
-        <%= form_with url: trip_flights_path(@trip),
-        method: :get,
-        class: "row g-2 mb-4" do |f| %>
+    <% unless @flight_search_ready %>
 
-      <div class="col airport-field"
-           data-controller="airport"
-           data-airport-list-value="<%= Airport::LIST.to_json %>">
+      <div class="saved-places-empty">
 
-        <%= f.text_field :from,
-            value: @from,
-            placeholder: "From: city or code",
-            autocomplete: "off",
-            required: true,
-            class: "form-control",
-            data: {
-              airport_target: "input",
-              action: "input->airport#suggest keydown->airport#accept blur->airport#apply"
-            } %>
+        <i class="fa-solid fa-plane"></i>
 
-        <span class="airport-hint" data-airport-target="hint"></span>
+        <h3>Let's complete your trip details</h3>
 
-      </div>
+        <p>
+          Before searching for flights, tell RotaDex
+          the following information in a conversation:
+        </p>
 
-      <div class="col airport-field"
-           data-controller="airport"
-           data-airport-list-value="<%= Airport::LIST.to_json %>">
-
-        <%= f.text_field :to,
-            value: @to,
-            placeholder: "To: city or code",
-            autocomplete: "off",
-            required: true,
-            class: "form-control",
-            data: {
-              airport_target: "input",
-              action: "input->airport#suggest keydown->airport#accept blur->airport#apply"
-            } %>
-
-        <span class="airport-hint" data-airport-target="hint"></span>
-
-      </div>
-
-      <div class="col-auto">
-        <%= f.submit "Search", name: nil, class: "save-cost-button" %>
-      </div>
-
-    <% end %>
-
-    <div class="saved-places-list">
-
-      <% if @flights.any? %>
-
-        <% @flights.each do |flight| %>
-
-          <article class="saved-place-card">
-
-            <% if flight[:thumbnail].present? %>
-              <%= image_tag flight[:thumbnail],
-                  alt: flight[:name],
-                  class: "saved-place-image",
-                  loading: "lazy" %>
-            <% end %>
-
-            <div class="saved-place-content">
-
-              <span class="saved-place-category">Flight</span>
-
-              <h3><%= flight[:name] %></h3>
-
-              <p class="hotel-card-address">
-                <i class="fa-solid fa-plane"></i>
-                <%= flight[:details] %>
-              </p>
-
-              <% if flight[:price].present? %>
-                <strong class="saved-place-price">
-                  <%= @trip.currency %>
-                  <%= number_with_precision(flight[:price],
-                      precision: 2, delimiter: ",") %>
-                </strong>
-              <% end %>
-
-              <% if flight[:link].present? %>
-                <%= link_to "View on Google Flights",
-                    flight[:link],
-                    target: "_blank",
-                    rel: "noopener noreferrer",
-                    class: "hotel-card-link" %>
-              <% end %>
-
-              <%= button_to "Add to plan",
-                  trip_flights_path(@trip),
-                  params: { flight: flight.compact },
-                  class: "save-cost-button" %>
-
-            </div>
-
-          </article>
+        <% unless @trip.dates_defined? %>
+          <p>Travel dates</p>
         <% end %>
 
-      <% elsif @searched %>
+        <% if @trip.travelers.blank? %>
+          <p>Number of travelers</p>
+        <% end %>
 
-        <div class="saved-places-empty">
-          <i class="fa-solid fa-plane-slash"></i>
-          <h3>No flights found</h3>
-          <p>Check the airport codes and try again.</p>
+        <% if @trip.currency.blank? %>
+          <p>Preferred currency</p>
+        <% end %>
+
+        <%= link_to "Back to trip",
+            trip_path(@trip),
+            class: "save-cost-button" %>
+
+      </div>
+
+    <% else %>
+
+      <%= form_with url: trip_flights_path(@trip),
+          method: :get,
+          class: "row g-2 mb-4" do |f| %>
+
+        <div class="col airport-field"
+             data-controller="airport"
+             data-airport-list-value="<%= Airport::LIST.to_json %>">
+
+          <%= f.text_field :from,
+              value: @from,
+              placeholder: "From: city or code",
+              autocomplete: "off",
+              required: true,
+              class: "form-control",
+              data: {
+                airport_target: "input",
+                action: "input->airport#suggest keydown->airport#accept blur->airport#apply"
+              } %>
+
+          <span class="airport-hint"
+                data-airport-target="hint"></span>
+
         </div>
 
-      <% else %>
+        <div class="col airport-field"
+             data-controller="airport"
+             data-airport-list-value="<%= Airport::LIST.to_json %>">
 
-        <div class="saved-places-empty">
-          <i class="fa-solid fa-plane"></i>
-          <h3>Find flights for this trip</h3>
-          <p>Enter the 3-letter airport codes for origin and destination.</p>
+          <%= f.text_field :to,
+              value: @to,
+              placeholder: "To: city or code",
+              autocomplete: "off",
+              required: true,
+              class: "form-control",
+              data: {
+                airport_target: "input",
+                action: "input->airport#suggest keydown->airport#accept blur->airport#apply"
+              } %>
+
+          <span class="airport-hint"
+                data-airport-target="hint"></span>
+
+        </div>
+
+        <div class="col-auto">
+          <%= f.submit "Search",
+              name: nil,
+              class: "save-cost-button" %>
         </div>
 
       <% end %>
 
-    </div>
+      <div class="saved-places-list">
+
+        <% if @flights.any? %>
+
+          <% @flights.each do |flight| %>
+
+            <article class="saved-place-card">
+
+              <% if flight[:thumbnail].present? %>
+                <%= image_tag flight[:thumbnail],
+                    alt: flight[:name],
+                    class: "saved-place-image",
+                    loading: "lazy" %>
+              <% end %>
+
+              <div class="saved-place-content">
+
+                <span class="saved-place-category">Flight</span>
+
+                <h3><%= flight[:name] %></h3>
+
+                <p class="hotel-card-address">
+                  <i class="fa-solid fa-plane"></i>
+                  <%= flight[:details] %>
+                </p>
+
+                <% if flight[:price].present? %>
+
+                  <strong class="saved-place-price">
+                    <%= @trip.currency %>
+                    <%= number_with_precision(
+                        flight[:price],
+                        precision: 2,
+                        delimiter: ",") %>
+                  </strong>
+
+                <% end %>
+
+                <% if flight[:link].present? %>
+
+                  <%= link_to "View on Google Flights",
+                      flight[:link],
+                      target: "_blank",
+                      rel: "noopener noreferrer",
+                      class: "hotel-card-link" %>
+
+                <% end %>
+
+                <%= button_to "Add to plan",
+                    trip_flights_path(@trip),
+                    params: { flight: flight.compact },
+                    class: "save-cost-button" %>
+
+              </div>
+
+            </article>
+
+          <% end %>
+          <% elsif @invalid_airport_codes %>
+
+  <div class="saved-places-empty">
+    <i class="fa-solid fa-circle-exclamation"></i>
+
+    <h3>Invalid airport codes</h3>
+
+    <p>
+      Enter two different 3-letter airport codes,
+      such as SEA and ARN.
+    </p>
+  </div>
+
+        <% elsif @searched %>
+
+          <div class="saved-places-empty">
+            <i class="fa-solid fa-plane-slash"></i>
+            <h3>No flights found</h3>
+            <p>Check the airport codes and try again.</p>
+          </div>
+
+        <% else %>
+
+          <div class="saved-places-empty">
+            <i class="fa-solid fa-plane"></i>
+            <h3>Find flights for this trip</h3>
+            <p>Enter the airport codes for origin and destination.</p>
+          </div>
+
+        <% end %>
+
+      </div>
+
+    <% end %>
 
   </section>
 

@@ -56,6 +56,12 @@ class SavedPlacesController < ApplicationController
 
   def update
     @saved_place = @trip.saved_places.find(params[:id])
+    unless @trip.budget_defined?
+      redirect_to trip_saved_places_path(@trip),
+                  alert: "Define your trip budget first.",
+                  status: :see_other
+      return
+    end
     @saved_place.assign_attributes(saved_place_params)
 
     if @saved_place.estimated_cost_changed?

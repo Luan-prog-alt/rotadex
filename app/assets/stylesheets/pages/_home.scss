@@ -1,3 +1,5 @@
+// Guest homepage
+
 .screen-content {
   flex: 1;
   display: flex;
@@ -13,8 +15,654 @@
   }
 }
 
+// Logged-in homepage
+
+.home-dashboard {
+  width: 100%;
+  min-width: 0;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+// Hero
+
+.home-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 24px 0;
+  background: transparent;
+  color: $rota-text;
+
+  .home-robot {
+    font-size: 48px;
+    color: $rota-primary;
+    margin-bottom: 8px;
+  }
+
+  h1 {
+    font-size: 30px;
+    margin: 0;
+  }
+
+  p {
+    font-size: 15px;
+    margin: 0;
+    opacity: 0.8;
+  }
+}
+
+.home-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+// Sections
+
+.home-section {
+  width: 100%;
+  min-width: 0;
+}
+
+.home-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+
+  h2 {
+    font-size: 18px;
+    margin: 0 0 6px;
+  }
+
+  p {
+    font-size: 13px;
+    margin: 0;
+    opacity: 0.75;
+  }
+}
+
+.home-view-all {
+  color: $rota-primary;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+// Carousel
+
+.home-carousel {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  padding: 4px 2px 14px;
+}
+
+// Trip cards
+
+.home-trip-card {
+  flex: 0 0 calc((100% - 36px) / 3);
+  min-width: 240px;
+  display: flex;
+  flex-direction: column;
+  scroll-snap-align: start;
+  border: 1px solid $rota-border;
+  border-radius: 12px;
+  overflow: hidden;
+  background: $rota-surface;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &:hover {
+    color: inherit;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.home-trip-image {
+  height: 160px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: $rota-surface-alt;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  i {
+    font-size: 40px;
+    opacity: 0.5;
+  }
+}
+
+.home-trip-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+
+  h3 {
+    font-size: 18px;
+    margin: 0 0 4px;
+  }
+}
+
+.home-trip-detail {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+
+  i {
+    width: 16px;
+    text-align: center;
+  }
+}
+
+.home-trip-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid $rota-border;
+  color: $rota-primary;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+// Empty state
+
+.home-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 32px 20px;
+  border: 1px dashed $rota-border;
+  border-radius: 12px;
+
+  i {
+    font-size: 32px;
+  }
+
+  h3 {
+    font-size: 16px;
+    margin: 0;
+  }
+
+  p {
+    font-size: 13px;
+    margin: 0;
+    opacity: 0.8;
+  }
+}
+
+// Travel inspiration
+
+.home-inspiration-card {
+  .home-trip-image {
+    position: relative;
+    height: 180px;
+  }
+}
+
+.home-duration-tag {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: $rota-accent;
+  color: $rota-text;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.trip-duration-suggestion {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  border: 1px solid $rota-border;
+  border-radius: 8px;
+  background: $rota-surface;
+  font-size: 13px;
+}
+
+// Discovery Chat
+
+.discovery-chat {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px;
+  background: $rota-surface;
+  border: 1px solid $rota-border;
+  border-radius: 14px;
+  scroll-margin-top: 20px;
+  min-width: 0;
+}
+
+.discovery-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.discovery-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  > i {
+    font-size: 32px;
+    color: $rota-primary;
+  }
+
+  h2 {
+    font-size: 20px;
+    margin: 0 0 6px;
+  }
+
+  p {
+    font-size: 13px;
+    margin: 0;
+    opacity: 0.75;
+  }
+}
+
+.discovery-reset {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  padding: 8px;
+}
+
+// Discovery quick prompts
+
+.discovery-prompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  form {
+    margin: 0;
+  }
+}
+
+.discovery-prompt {
+  padding: 8px 14px;
+  border: 1px solid $rota-border;
+  border-radius: 20px;
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+
+  &:hover {
+    background: $rota-surface-alt;
+  }
+}
+
+// Discovery messages
+
+.discovery-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: 400px;
+  overflow-y: auto;
+  padding: 4px;
+  scrollbar-width: thin;
+}
+
+.discovery-message {
+  padding: 14px 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+
+  p {
+    margin: 0 0 12px;
+  }
+
+  ul,
+  ol {
+    padding-left: 20px;
+    margin: 0 0 12px;
+  }
+
+  li {
+    margin-bottom: 6px;
+  }
+
+  strong {
+    font-weight: 700;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    margin: 12px 0 8px;
+  }
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+.discovery-message--user {
+  align-self: flex-end;
+  max-width: 85%;
+  background: $rota-primary;
+  color: $rota-surface;
+}
+
+.discovery-message--assistant {
+  align-self: flex-start;
+  width: 100%;
+  background: $rota-surface-alt;
+}
+
+// Discovery destination cards
+
+.discovery-recommendations {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+
+  form {
+    margin: 0;
+    min-width: 0;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.discovery-destination {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  border: 1px solid $rota-border;
+  border-radius: 10px;
+  background: $rota-surface;
+  color: inherit;
+  text-decoration: none;
+  transition: background 0.2s ease;
+
+  > div {
+    flex: 1;
+    min-width: 0;
+  }
+
+  > i {
+    flex-shrink: 0;
+  }
+
+  strong {
+    display: block;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+
+  span {
+    display: block;
+    font-size: 12px;
+    opacity: 0.7;
+  }
+
+  &:hover:not(:disabled) {
+    background: $rota-surface-alt;
+    color: inherit;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $rota-primary;
+    outline-offset: 2px;
+  }
+}
+
+// Discovery input
+
+.discovery-form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  border: 1px solid $rota-border;
+  border-radius: 12px;
+  background: $rota-background;
+
+  input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    padding: 10px;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: inherit;
+    font-size: 14px;
+  }
+
+  &:focus-within {
+    border-color: $rota-primary;
+  }
+}
+
+.discovery-send {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 8px;
+  background: $rota-primary;
+  color: $rota-surface;
+  cursor: pointer;
+
+  &:hover {
+    background: $rota-primary-dark;
+  }
+}
+
+// Discovery loading state
+
+.discovery-thinking {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: $rota-surface-alt;
+  font-size: 13px;
+
+  &[hidden] {
+    display: none;
+  }
+
+  > i {
+    font-size: 20px;
+  }
+}
+
+.discovery-thinking-dots {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  span {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+    animation: discovery-pulse 1.2s infinite ease-in-out;
+
+    &:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    &:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+  }
+}
+
+@keyframes discovery-pulse {
+  0%,
+  80%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+
+  40% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+
+.discovery-send,
+.discovery-prompt,
+.discovery-reset,
+.discovery-destination {
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .discovery-thinking-dots span {
+    animation: none;
+  }
+}
+
+// Responsive - Tablet
+
+@media (max-width: 1024px) {
+  .home-trip-card {
+    flex-basis: calc((100% - 18px) / 2);
+  }
+}
+
+// Responsive - Mobile
+
 @media (max-width: 768px) {
   .screen-content h2 {
     font-size: 16px;
+  }
+
+  .home-dashboard {
+    padding: 16px;
+    gap: 28px;
+  }
+
+  .home-hero {
+    padding: 16px 0;
+
+    h1 {
+      font-size: 24px;
+    }
+
+    .home-robot {
+      font-size: 40px;
+    }
+  }
+
+  .home-actions {
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+
+  .home-section-header {
+    h2 {
+      font-size: 16px;
+    }
+  }
+
+  .home-trip-card {
+    flex-basis: 85%;
+    min-width: 200px;
+  }
+
+  .home-trip-image {
+    height: 140px;
+  }
+
+  .home-inspiration-card {
+    .home-trip-image {
+      height: 150px;
+    }
+  }
+
+  .discovery-chat {
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .discovery-heading {
+    gap: 12px;
+
+    > i {
+      font-size: 26px;
+    }
+
+    h2 {
+      font-size: 17px;
+    }
+  }
+
+  .discovery-recommendations {
+    grid-template-columns: 1fr;
+  }
+
+  .discovery-message--user {
+    max-width: 95%;
   }
 }

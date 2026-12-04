@@ -1,126 +1,181 @@
 <section class="home-page">
   <div class="pokedex">
 
-    <div class="pokedex-left">
-      <div class="pokedex-lights">
-        <span class="light-blue"></span>
-        <span class="light-red"></span>
-        <span class="light-yellow"></span>
-        <span class="light-green"></span>
+    <aside class="pokedex-left">
+
+      <div class="pokedex-identity">
+
+        <%= link_to root_path, class: "pokedex-logo" do %>
+
+          <div class="pokedex-lights">
+            <span class="light-blue"></span>
+
+            <div class="pokedex-small-lights">
+              <span class="light-red"></span>
+              <span class="light-yellow"></span>
+              <span class="light-green"></span>
+            </div>
+          </div>
+
+          <div class="pokedex-brand">
+            <h1>ROTADEX</h1>
+            <p>Your digital travel companion</p>
+          </div>
+
+        <% end %>
+
       </div>
 
-      <div class="pokedex-brand">
-        <i class="fa-solid fa-compass"></i>
-        <h1>ROTADEX</h1>
-        <p>Your digital travel companion</p>
-      </div>
-    </div>
+      <nav class="pokedex-nav" aria-label="Main navigation">
 
-    <div class="pokedex-right">
+        <%= link_to root_path,
+            class: "pokedex-nav-link #{'active' if current_page?(root_path)}" do %>
+          <i class="fa-solid fa-house"></i>
+          <span>Home</span>
+        <% end %>
+
+        <% if user_signed_in? %>
+
+          <%= link_to trips_path,
+              class: "pokedex-nav-link #{'active' if current_page?(trips_path)}" do %>
+            <i class="fa-solid fa-suitcase-rolling"></i>
+            <span>My Trips</span>
+          <% end %>
+
+          <%= link_to root_path(anchor: "discovery-chat"),
+              class: "pokedex-nav-link" do %>
+            <i class="fa-solid fa-compass"></i>
+            <span>Discover</span>
+          <% end %>
+
+          <%= link_to new_trip_path,
+              class: "pokedex-nav-link #{'active' if current_page?(new_trip_path)}" do %>
+            <i class="fa-solid fa-circle-plus"></i>
+            <span>New Trip</span>
+          <% end %>
+
+        <% end %>
+
+      </nav>
+
+      <div class="pokedex-sidebar-footer">
+
+        <% if user_signed_in? %>
+
+          <%= link_to destroy_user_session_path,
+              class: "pokedex-nav-link",
+              data: { turbo_method: :delete } do %>
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Log out</span>
+          <% end %>
+
+        <% else %>
+
+          <%= link_to new_user_session_path,
+              class: "pokedex-nav-link" do %>
+            <i class="fa-solid fa-right-to-bracket"></i>
+            <span>Log in</span>
+          <% end %>
+
+          <%= link_to new_user_registration_path,
+              class: "pokedex-nav-link" do %>
+            <i class="fa-solid fa-user-plus"></i>
+            <span>Sign up</span>
+          <% end %>
+
+        <% end %>
+
+      </div>
+
+    </aside>
+
+    <main class="pokedex-right">
+
       <div class="pokedex-screen">
 
         <div class="screen-header">
 
           <% if controller_name == "chats" && action_name == "show" %>
 
-            <%= link_to trip_path(@chat.trip), class: "screen-back-button" do %>
+            <%= link_to trip_path(@chat.trip),
+                class: "screen-back-button" do %>
               <i class="fa-solid fa-arrow-left"></i>
               Back to trip
             <% end %>
 
+            <%= render "shared/trip_heading", trip: @chat.trip %>
+
+          <% elsif controller_name == "saved_places" && action_name == "index" %>
+
+            <div class="screen-navigation">
+
+              <%= link_to trip_path(@trip),
+                  class: "screen-back-button" do %>
+                <i class="fa-solid fa-arrow-left"></i>
+                Back to trip
+              <% end %>
+
+            </div>
+
             <div class="screen-trip-heading">
 
               <h1 class="screen-trip-title">
-                <i class="fa-solid fa-location-dot"></i>
-                <%= @chat.trip.destination %>
+                <i class="fa-solid fa-heart"></i>
+                Saved Places
               </h1>
 
               <div class="screen-trip-meta">
-
                 <span>
-                  <i class="fa-solid fa-calendar-days"></i>
-                  <%= @chat.trip.start_date.strftime("%b %d, %Y") %> –
-                  <%= @chat.trip.end_date.strftime("%b %d, %Y") %>
+                  <i class="fa-solid fa-location-dot"></i>
+                  <%= @trip.destination %>
                 </span>
-
-                <span>
-                  <i class="fa-solid fa-users"></i>
-                  <%= pluralize(@chat.trip.travelers, "traveler") %>
-                </span>
-
-                <span>
-                  <i class="fa-solid fa-wallet"></i>
-                  <%= @chat.trip.currency %>
-                  <%= number_with_precision(@chat.trip.budget,
-                      precision: 2,
-                      delimiter: ",",
-                      strip_insignificant_zeros: true) %>
-                </span>
-
               </div>
 
             </div>
-            <% elsif controller_name == "saved_places" && action_name == "index" %>
+            <% elsif controller_name == "flights" && action_name == "index" %>
 
-                  <div class="screen-navigation">
-
-                    <%= link_to trips_path, class: "screen-back-button" do %>
-                      <i class="fa-solid fa-arrow-left"></i>
-                      My trips
-                    <% end %>
-
-                  </div>
-
-                  <div class="screen-trip-heading">
-
-                    <h1 class="screen-trip-title">
-                      <i class="fa-solid fa-heart"></i>
-                      Saved Places
-                    </h1>
-
-                    <div class="screen-trip-meta">
-                      <span>
-                        <i class="fa-solid fa-location-dot"></i>
-                        <%= @trip.destination %>
-                      </span>
-                    </div>
-
-                  </div>
+                <%= link_to trip_path(@trip),
+                    class: "screen-back-button" do %>
+                  <i class="fa-solid fa-arrow-left"></i>
+                  Back to trip
+                <% end %>
 
           <% elsif controller_name == "trips" && action_name == "show" %>
 
-            <%= link_to trips_path, class: "screen-back-button" do %>
+            <%= link_to trips_path,
+                class: "screen-back-button" do %>
               <i class="fa-solid fa-arrow-left"></i>
               My trips
             <% end %>
 
           <% elsif current_page?(root_path) %>
 
-            <span>● ONLINE</span>
+            <span class="screen-tagline">
+              YOUR TRAVEL COMPANION
+            </span>
 
           <% else %>
 
-            <%= link_to root_path, class: "screen-back-button" do %>
+            <%= link_to root_path,
+                class: "screen-back-button" do %>
               <i class="fa-solid fa-arrow-left"></i>
               BACK
             <% end %>
 
           <% end %>
 
-          <% if user_signed_in? %>
-            <%= link_to "LOG OUT", destroy_user_session_path,
-                class: "screen-back-button",
-                data: { turbo_method: :delete } %>
-          <% else %>
-            <i class="fa-solid fa-battery-full"></i>
-          <% end %>
+          <div class="screen-status">
+            <span class="screen-status-dot"></span>
+            <span>ONLINE</span>
+          </div>
 
         </div>
 
         <%= yield %>
 
       </div>
-    </div>
+
+    </main>
 
   </div>
 </section>

@@ -1,0 +1,191 @@
+<section class="trip-budget-overview">
+
+  <div class="trip-budget-header">
+
+    <div>
+      <h2>
+        <i class="fa-solid fa-wallet"></i>
+        Budget overview
+      </h2>
+
+      <p>Keep track of your planned travel expenses.</p>
+    </div>
+
+    <%= link_to trip_saved_places_path(trip),
+        class: "trip-budget-link" do %>
+      Manage budget
+      <i class="fa-solid fa-arrow-right"></i>
+    <% end %>
+
+  </div>
+
+  <% if trip.budget_defined? %>
+
+    <% planned = trip.planned_expenses %>
+    <% remaining = trip.budget - planned %>
+    <% percentage = (planned / trip.budget * 100).to_f %>
+    <% over_budget = remaining.negative? %>
+
+    <% subtotals = trip.saved_places
+        .where(included_in_budget: true)
+        .group(:category)
+        .sum(:estimated_cost) %>
+
+    <% categories = {
+      "flight" => ["Flights", "fa-plane"],
+      "hotel" => ["Hotels", "fa-bed"],
+      "restaurant" => ["Food", "fa-utensils"],
+      "attraction" => ["Activities", "fa-ticket"]
+    } %>
+
+    <% other_total = subtotals.except(*categories.keys).values.sum %>
+
+    <div class="trip-budget-summary">
+
+      <div class="trip-budget-stat">
+        <span>Total budget</span>
+
+        <strong>
+          <%= trip.currency %>
+          <%= number_with_precision(trip.budget,
+              precision: 2, delimiter: ",") %>
+        </strong>
+      </div>
+
+      <div class="trip-budget-stat">
+        <span>Planned expenses</span>
+
+        <strong>
+          <%= trip.currency %>
+          <%= number_with_precision(planned,
+              precision: 2, delimiter: ",") %>
+        </strong>
+      </div>
+
+      <div class="trip-budget-stat trip-budget-remaining
+                  <%= 'is-over-budget' if over_budget %>">
+
+        <span>Remaining budget</span>
+
+        <strong>
+          <%= trip.currency %>
+          <%= number_with_precision(remaining,
+              precision: 2, delimiter: ",") %>
+        </strong>
+      </div>
+
+    </div>
+
+    <div class="trip-budget-progress">
+
+      <div class="trip-budget-progress-label">
+        <span>Budget allocated</span>
+
+        <strong>
+          <%= number_with_precision(percentage,
+              precision: 1) %>%
+        </strong>
+      </div>
+
+      <div class="trip-budget-progress-track"
+           role="progressbar"
+           aria-label="Budget allocated"
+           aria-valuemin="0"
+           aria-valuemax="100"
+           aria-valuenow="<%= percentage.clamp(0, 100).round %>">
+
+        <div class="trip-budget-progress-fill
+                    <%= 'is-over-budget' if over_budget %>"
+             style="width: <%= percentage.clamp(0, 100) %>%">
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="trip-budget-categories">
+
+      <% categories.each do |category, (label, icon)| %>
+
+        <div class="trip-budget-category">
+
+          <div class="trip-budget-category-icon">
+            <i class="fa-solid <%= icon %>"></i>
+          </div>
+
+          <div class="trip-budget-category-info">
+            <span><%= label %></span>
+
+            <strong>
+              <%= trip.currency %>
+              <%= number_with_precision(
+                  subtotals.fetch(category, 0),
+                  precision: 2, delimiter: ",") %>
+            </strong>
+          </div>
+
+        </div>
+
+      <% end %>
+
+      <% if other_total.nonzero? %>
+
+        <div class="trip-budget-category">
+
+          <div class="trip-budget-category-icon">
+            <i class="fa-solid fa-location-dot"></i>
+          </div>
+
+          <div class="trip-budget-category-info">
+            <span>Other</span>
+
+            <strong>
+              <%= trip.currency %>
+              <%= number_with_precision(other_total,
+                  precision: 2, delimiter: ",") %>
+            </strong>
+          </div>
+
+        </div>
+
+      <% end %>
+
+    </div>
+
+    <% if over_budget %>
+      <p class="trip-budget-warning is-over-budget">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        Your planned expenses exceed your budget.
+      </p>
+    <% end %>
+
+    <% if trip.unpriced_places_count.positive? %>
+      <p class="trip-budget-warning">
+        <i class="fa-solid fa-circle-info"></i>
+        Some planned expenses have no price yet.
+        Your remaining budget is provisional.
+      </p>
+    <% end %>
+
+  <% else %>
+
+    <div class="trip-budget-empty">
+
+      <div class="trip-budget-empty-icon">
+        <i class="fa-solid fa-wallet"></i>
+      </div>
+
+      <div>
+        <h3>Your budget is not defined yet</h3>
+
+        <p>
+          Tell RotaDex your travel budget in a conversation
+          to start tracking your expenses.
+        </p>
+      </div>
+
+    </div>
+
+  <% end %>
+
+</section>

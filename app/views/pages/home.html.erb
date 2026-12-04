@@ -1,21 +1,208 @@
-<div class="screen-content">
-  <i class="fa-solid fa-robot"></i>
+<% if user_signed_in? %>
 
-  <% if user_signed_in? %>
+  <div class="home-dashboard">
 
-    <%= link_to "PLAN YOUR NEXT TRIP", new_trip_path,
+    <section class="home-hero">
+      <i class="fa-solid fa-robot home-robot"></i>
+
+      <h1>Where to next?</h1>
+
+      <p>Your next adventure starts here.</p>
+
+      <div class="home-actions">
+        <%= link_to "PLAN YOUR NEXT TRIP",
+            new_trip_path,
+            class: "plan-trip-button" %>
+
+        <%= link_to "MY TRIPS",
+            trips_path,
+            class: "plan-trip-button secondary-button" %>
+      </div>
+    </section>
+
+    <%= render "pages/discovery_chat" %>
+
+    <%# Recent trips %>
+
+    <section class="home-section">
+
+      <div class="home-section-header">
+        <div>
+          <h2>Continue your adventures</h2>
+          <p>Pick up where you left off.</p>
+        </div>
+
+        <%= link_to "View all →",
+            trips_path,
+            class: "home-view-all" %>
+      </div>
+
+      <% if @recent_trips.any? %>
+
+        <div class="home-carousel">
+
+          <% @recent_trips.each do |trip| %>
+
+            <%= link_to trip_path(trip),
+                class: "home-trip-card" do %>
+
+              <div class="home-trip-image">
+
+                <% if trip.cover_image_url.present? %>
+                  <%= image_tag trip.cover_image_url,
+                      alt: trip.destination,
+                      loading: "lazy" %>
+                <% else %>
+                  <i class="fa-solid fa-earth-americas"></i>
+                <% end %>
+
+              </div>
+
+              <div class="home-trip-content">
+
+                <h3><%= trip.destination %></h3>
+
+                <div class="home-trip-detail">
+                  <i class="fa-regular fa-calendar"></i>
+
+                  <span>
+                    <% if trip.dates_defined? %>
+                      <%= trip.start_date.strftime("%b %d") %>
+                      -
+                      <%= trip.end_date.strftime("%b %d, %Y") %>
+                    <% else %>
+                      Flexible dates
+                    <% end %>
+                  </span>
+                </div>
+
+                <div class="home-trip-detail">
+                  <i class="fa-solid fa-user-group"></i>
+
+                  <span>
+                    <% if trip.travelers.present? %>
+                      <%= pluralize(trip.travelers, "traveler") %>
+                    <% else %>
+                      Travelers not defined
+                    <% end %>
+                  </span>
+                </div>
+
+                <div class="home-trip-footer">
+                  <span>Continue planning</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </div>
+
+              </div>
+
+            <% end %>
+
+          <% end %>
+
+        </div>
+
+      <% else %>
+
+        <div class="home-empty-state">
+          <i class="fa-solid fa-suitcase-rolling"></i>
+          <h3>Your adventure begins here</h3>
+          <p>Your planned trips will appear here.</p>
+
+          <%= link_to "Create your first trip",
+              new_trip_path,
+              class: "home-view-all" %>
+        </div>
+
+      <% end %>
+
+    </section>
+
+    <%# Travel inspiration %>
+
+    <section class="home-section">
+
+      <div class="home-section-header">
+        <div>
+          <h2>Need some inspiration?</h2>
+          <p>Discover ideas for your next adventure.</p>
+        </div>
+      </div>
+
+      <div class="home-carousel">
+
+        <% @suggested_trips.each do |suggestion| %>
+
+          <%= link_to new_trip_path(
+                destination: suggestion[:destination],
+                duration: suggestion[:duration]
+              ),
+              class: "home-trip-card home-inspiration-card" do %>
+
+            <div class="home-trip-image">
+
+              <% if Rails.root.join("app/assets/images", suggestion[:image]).file? %>
+
+                <%= image_tag suggestion[:image],
+                    alt: suggestion[:destination],
+                    loading: "lazy" %>
+
+              <% else %>
+
+                <i class="fa-solid <%= suggestion[:icon] %>"></i>
+
+              <% end %>
+
+              <span class="home-duration-tag">
+                <%= suggestion[:duration] %> days
+              </span>
+
+            </div>
+
+            <div class="home-trip-content">
+
+              <h3><%= suggestion[:title] %></h3>
+
+              <div class="home-trip-detail">
+                <i class="fa-solid fa-location-dot"></i>
+                <span><%= suggestion[:destination] %></span>
+              </div>
+
+              <div class="home-trip-detail">
+                <i class="fa-solid <%= suggestion[:icon] %>"></i>
+                <span><%= suggestion[:category] %></span>
+              </div>
+
+              <div class="home-trip-footer">
+                <span>Explore this trip</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </div>
+
+            </div>
+
+          <% end %>
+
+        <% end %>
+
+      </div>
+
+    </section>
+
+  </div>
+
+<% else %>
+
+  <div class="screen-content">
+
+    <i class="fa-solid fa-robot"></i>
+
+    <%= link_to "LOG IN",
+        new_user_session_path,
         class: "plan-trip-button" %>
 
-    <%= link_to "MY TRIPS", trips_path,
-        class: "plan-trip-button secondary-button" %>
-
-  <% else %>
-
-    <%= link_to "LOG IN", new_user_session_path,
+    <%= link_to "SIGN UP",
+        new_user_registration_path,
         class: "plan-trip-button" %>
 
-    <%= link_to "SIGN UP", new_user_registration_path,
-        class: "plan-trip-button" %>
+  </div>
 
-  <% end %>
-</div>
+<% end %>

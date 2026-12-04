@@ -10,13 +10,18 @@ class TripsController < ApplicationController
   end
 
   def new
-    @trip = Trip.new
+    @trip = Trip.new(
+      destination: params[:destination]
+    )
+
+    duration = params[:duration].to_i
+    @suggested_duration = duration if duration.between?(1, 30)
   end
 
   def create
     @trip = current_user.trips.build(trip_params)
 
-    if @trip.save
+    if @trip.save(context: :complete_trip)
       DestinationImageJob.perform_later(@trip.id)
 
       @chat = @trip.chats.create!(title: @trip.destination)
