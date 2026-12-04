@@ -60,6 +60,32 @@
               </div>
 
             </div>
+            <% elsif controller_name == "saved_places" && action_name == "index" %>
+
+                  <div class="screen-navigation">
+
+                    <%= link_to trips_path, class: "screen-back-button" do %>
+                      <i class="fa-solid fa-arrow-left"></i>
+                      My trips
+                    <% end %>
+
+                  </div>
+
+                  <div class="screen-trip-heading">
+
+                    <h1 class="screen-trip-title">
+                      <i class="fa-solid fa-heart"></i>
+                      Saved Places
+                    </h1>
+
+                    <div class="screen-trip-meta">
+                      <span>
+                        <i class="fa-solid fa-location-dot"></i>
+                        <%= @trip.destination %>
+                      </span>
+                    </div>
+
+                  </div>
 
           <% elsif controller_name == "trips" && action_name == "show" %>
 

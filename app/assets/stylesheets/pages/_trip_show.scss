@@ -38,7 +38,7 @@
 
 .trip-info-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 20px;
 }
 
@@ -69,6 +69,32 @@
     color: #263e2b;
     line-height: 1.5;
     overflow-wrap: anywhere;
+  }
+}
+
+// Saved places card
+
+.trip-saved-card {
+  position: relative;
+  text-decoration: none;
+  color: $pokedex-screen-text;
+  cursor: pointer;
+  transition: 0.2s ease;
+
+  &:hover {
+    background-color: #f0f5ed;
+    border-color: $pokedex-screen-text;
+    color: $pokedex-screen-text;
+    transform: translateY(-2px);
+    box-shadow: 0 3px 0 $pokedex-screen-text;
+  }
+
+  .saved-card-arrow {
+    position: absolute;
+    top: 24px;
+    right: 20px;
+    font-size: 14px;
+    margin: 0;
   }
 }
 

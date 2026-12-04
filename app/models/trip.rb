@@ -2,6 +2,7 @@ class Trip < ApplicationRecord
   belongs_to :user
   has_many :chats, dependent: :destroy
   has_many :messages, through: :chats
+  has_many :saved_places, dependent: :destroy
 
   validates :destination, :start_date, :end_date, presence: true
 
@@ -35,6 +36,26 @@ class Trip < ApplicationRecord
       .map do |place|
         place.merge("category" => place_category(place["type"]))
       end
+  end
+
+  def planned_expenses
+    saved_places.where(included_in_budget: true)
+                .sum(:estimated_cost)
+  end
+
+  def remaining_budget
+    budget - planned_expenses
+  end
+
+  def unpriced_places_count
+    saved_places.where(
+      included_in_budget: true,
+      estimated_cost: nil
+    ).count
+  end
+
+  def over_budget?
+    remaining_budget.negative?
   end
 
   private

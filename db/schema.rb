@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_03_181211) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_04_044026) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -30,6 +30,30 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_181211) do
     t.datetime "updated_at", null: false
     t.jsonb "places", default: [], null: false
     t.index ["chat_id"], name: "index_messages_on_chat_id"
+  end
+
+  create_table "saved_places", force: :cascade do |t|
+    t.bigint "trip_id", null: false
+    t.string "place_id", null: false
+    t.string "name", null: false
+    t.string "category", null: false
+    t.string "address"
+    t.decimal "rating", precision: 2, scale: 1
+    t.integer "reviews"
+    t.string "website"
+    t.string "thumbnail"
+    t.float "latitude"
+    t.float "longitude"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.decimal "estimated_cost", precision: 12, scale: 2
+    t.string "price_source"
+    t.string "price_source_url"
+    t.datetime "price_checked_at"
+    t.jsonb "price_details", default: {}, null: false
+    t.boolean "included_in_budget", default: false, null: false
+    t.index ["trip_id", "place_id"], name: "index_saved_places_on_trip_id_and_place_id", unique: true
+    t.index ["trip_id"], name: "index_saved_places_on_trip_id"
   end
 
   create_table "solid_cable_messages", force: :cascade do |t|
@@ -71,5 +95,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_181211) do
 
   add_foreign_key "chats", "trips"
   add_foreign_key "messages", "chats"
+  add_foreign_key "saved_places", "trips"
   add_foreign_key "trips", "users"
 end

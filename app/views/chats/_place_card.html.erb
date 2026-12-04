@@ -5,6 +5,10 @@
      data-place-card-place-id-value="<%= place["place_id"] %>"
      data-action="click->place-card#select">
 
+  <%= render "chats/save_place_button",
+             place: place,
+             trip: trip %>
+
   <% if place["thumbnail"].present? %>
     <%= image_tag place["thumbnail"],
         alt: place["name"],

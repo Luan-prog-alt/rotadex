@@ -6,7 +6,7 @@ export default class extends Controller {
   }
 
   select(event) {
-    if (event.target.closest("a")) return
+    if (event.target.closest("a, button, .save-place-action")) return
     if (!this.placeIdValue) return
 
     this.dispatch("select", {
@@ -14,5 +14,9 @@ export default class extends Controller {
         placeId: this.placeIdValue
       }
     })
+  }
+
+  stopPropagation(event) {
+    event.stopPropagation()
   }
 }

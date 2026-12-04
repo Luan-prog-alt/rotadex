@@ -399,6 +399,7 @@
 // Place cards
 
 .hotel-card {
+  position: relative;
   background-color: #f1f5ed;
   border: 1px solid #c5d5bd;
   border-radius: 12px;
@@ -482,6 +483,55 @@
   }
 }
 
+// Saved places button
+
+.save-place-action {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+
+  form {
+    margin: 0;
+  }
+}
+
+.save-place-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid #c5d5bd;
+  border-radius: 50%;
+  background-color: #f1f5ed;
+  color: #345a43;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.2s ease;
+
+  &:hover {
+    color: #c64c4c;
+    transform: scale(1.08);
+  }
+
+  &.is-saved {
+    color: #c64c4c;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #345a43;
+    outline-offset: 2px;
+  }
+}
+
+.hotel-card:not(:has(.hotel-card-image)):has(.save-place-action) {
+  .hotel-card-content h3 {
+    padding-right: 38px;
+  }
+}
+
 // Explore recommendations
 
 .explore-recommendations {
@@ -493,7 +543,7 @@
   scrollbar-width: thin;
   scrollbar-color: #718b70 transparent;
 
-  >h4 {
+  > h4 {
     font-family: $body-font;
     font-size: 16px;
     font-weight: 700;
@@ -511,8 +561,8 @@
 
   .hotel-card {
     display: flex;
+    flex-direction: row;
     align-items: stretch;
-    min-height: 110px;
 
     .hotel-card-image {
       width: 130px;
@@ -527,6 +577,10 @@
     flex: 1;
     min-width: 0;
     padding: 12px;
+
+    h3 {
+      padding-right: 38px;
+    }
   }
 
   .hotel-card-address {
