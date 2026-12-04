@@ -7,9 +7,11 @@
   <% messages = active_session ? (session[:discovery_messages] || []) : [] %>
   <% recommendations = active_session ? (session[:discovery_recommendations] || []) : [] %>
 
-  <div class="discovery-header">
-    <div class="discovery-heading">
-      <i class="fa-solid fa-robot"></i>
+          <div class="discovery-header">
+            <div class="discovery-heading">
+              <%= image_tag "rotadex-mascot.svg",
+            class: "rota-mascot",
+            alt: "RotaDex" %>
 
       <div>
         <h2>Not sure where to go?</h2>
@@ -126,7 +128,9 @@
        role="status"
        hidden>
 
-    <i class="fa-solid fa-robot"></i>
+    <%= image_tag "rotadex-mascot.svg",
+    class: "rota-mascot",
+    alt: "RotaDex" %>
 
     <span>Thinking</span>
 

@@ -1,9 +1,9 @@
 <div class="chat-input" id="new_message_container">
 
-  <% if chat.messages.where(role: "user").count >= 3 %>
+  <% if chat.messages.where(role: "user").count >= 10 %>
 
     <div class="chat-limit">
-      <p>You have reached the 3-message limit.</p>
+      <p>You have reached the 10-message limit.</p>
 
       <%= button_to "Start a new chat",
           trip_chats_path(chat.trip),
