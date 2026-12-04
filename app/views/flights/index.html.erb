@@ -12,26 +12,46 @@
       </p>
     </div>
 
-    <%= form_with url: trip_flights_path(@trip),
+        <%= form_with url: trip_flights_path(@trip),
         method: :get,
         class: "row g-2 mb-4" do |f| %>
 
-      <div class="col">
+      <div class="col airport-field"
+           data-controller="airport"
+           data-airport-list-value="<%= Airport::LIST.to_json %>">
+
         <%= f.text_field :from,
             value: @from,
-            placeholder: "From (e.g. GRU)",
-            maxlength: 3,
+            placeholder: "From: city or code",
+            autocomplete: "off",
             required: true,
-            class: "form-control" %>
+            class: "form-control",
+            data: {
+              airport_target: "input",
+              action: "input->airport#suggest keydown->airport#accept blur->airport#apply"
+            } %>
+
+        <span class="airport-hint" data-airport-target="hint"></span>
+
       </div>
 
-      <div class="col">
+      <div class="col airport-field"
+           data-controller="airport"
+           data-airport-list-value="<%= Airport::LIST.to_json %>">
+
         <%= f.text_field :to,
             value: @to,
-            placeholder: "To (e.g. HNL)",
-            maxlength: 3,
+            placeholder: "To: city or code",
+            autocomplete: "off",
             required: true,
-            class: "form-control" %>
+            class: "form-control",
+            data: {
+              airport_target: "input",
+              action: "input->airport#suggest keydown->airport#accept blur->airport#apply"
+            } %>
+
+        <span class="airport-hint" data-airport-target="hint"></span>
+
       </div>
 
       <div class="col-auto">
@@ -74,7 +94,7 @@
                 </strong>
               <% end %>
 
-                            <% if flight[:link].present? %>
+              <% if flight[:link].present? %>
                 <%= link_to "View on Google Flights",
                     flight[:link],
                     target: "_blank",
