@@ -3,7 +3,9 @@
   <span class="message-author">
     <% if message.role == "assistant" %>
       <span class="assistant-avatar">
-        <i class="fa-solid fa-robot"></i>
+        <%= image_tag "rotadex-mascot.svg",
+    class: "rota-mascot",
+    alt: "RotaDex" %>
       </span>
       RotaDex
     <% else %>

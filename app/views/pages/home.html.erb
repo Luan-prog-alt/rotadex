@@ -3,7 +3,9 @@
   <div class="home-dashboard">
 
     <section class="home-hero">
-      <i class="fa-solid fa-robot home-robot"></i>
+      <%= image_tag "rotadex-mascot.svg",
+    class: "rota-mascot home-robot",
+    alt: "RotaDex" %>
 
       <h1>Where to next?</h1>
 
@@ -193,7 +195,9 @@
 
   <div class="screen-content">
 
-    <i class="fa-solid fa-robot"></i>
+    <%= image_tag "rotadex-mascot.svg",
+    class: "rota-mascot home-robot",
+    alt: "RotaDex" %>
 
     <%= link_to "LOG IN",
         new_user_session_path,
