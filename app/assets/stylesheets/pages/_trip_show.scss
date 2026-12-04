@@ -1,8 +1,8 @@
+
 .trip-show-page {
   width: 100%;
-  max-width: 1000px;
   margin: 0 auto;
-  padding: 24px 12px;
+  padding: 24px 0;
   font-family: $body-font;
   color: $pokedex-screen-text;
 }
@@ -10,62 +10,64 @@
 // Trip header
 
 .trip-hero {
-  margin-bottom: 24px;
+  margin-bottom: 28px;
 
   h1 {
     font-family: $body-font;
-    font-size: 32px;
+    font-size: 36px;
     font-weight: 700;
     text-transform: capitalize;
     color: $pokedex-screen-text;
-    margin: 0 0 20px;
+    margin: 0 0 24px;
+    overflow-wrap: anywhere;
 
     i {
-      font-size: 24px;
+      font-size: 26px;
       margin-right: 8px;
     }
   }
 }
 
 .trip-description {
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.6;
-  margin-bottom: 20px;
+  margin-bottom: 24px;
 }
 
 // Trip information
 
 .trip-info-grid {
   display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr;
-  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 20px;
 }
 
 .trip-info-card {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 18px;
+  gap: 10px;
+  padding: 22px;
   background-color: #e8f0e3;
   border: 1px solid #c5d5bd;
   border-radius: 12px;
   min-width: 0;
 
   i {
-    font-size: 18px;
+    font-size: 24px;
     color: #345a43;
     margin-bottom: 4px;
   }
 
   span {
-    font-size: 12px;
+    font-size: 13px;
     color: #71806b;
   }
 
   strong {
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 600;
     color: #263e2b;
+    line-height: 1.5;
     overflow-wrap: anywhere;
   }
 }
@@ -82,18 +84,18 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 18px;
+  margin-bottom: 22px;
 
   h2 {
     font-family: $body-font;
-    font-size: 20px;
+    font-size: 24px;
     font-weight: 700;
     color: $pokedex-screen-text;
-    margin: 0 0 4px;
+    margin: 0 0 6px;
   }
 
   p {
-    font-size: 13px;
+    font-size: 14px;
     margin: 0;
     color: #526b50;
   }
@@ -110,9 +112,9 @@
   color: white;
   border: none;
   border-radius: 8px;
-  padding: 12px 18px;
+  padding: 14px 20px;
   font-family: $body-font;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   transition: 0.2s ease;
@@ -129,14 +131,14 @@
 .trip-chat-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 16px;
 }
 
 .trip-chat-card {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 10px;
+  gap: 20px;
+  padding: 14px;
   background-color: #f1f5ed;
   border: 1px solid #c5d5bd;
   border-radius: 12px;
@@ -146,9 +148,15 @@
 
   &:hover {
     color: $pokedex-screen-text;
-    border-color: #345a43;
-    box-shadow: 0 4px 12px rgba(38, 62, 43, 0.15);
+    background-color: #F0F5ED;
+    border-color: $pokedex-screen-text;
     transform: translateY(-2px);
+    box-shadow: 0 3px 0 $pokedex-screen-text;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $pokedex-screen-text;
+    outline-offset: 3px;
   }
 }
 
@@ -156,8 +164,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 100px;
-  height: 76px;
+  width: 144px;
+  height: 90px;
   flex-shrink: 0;
   border-radius: 8px;
   overflow: hidden;
@@ -168,12 +176,17 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform 0.3s ease;
   }
 
   i {
-    font-size: 22px;
+    font-size: 26px;
     opacity: 0.6;
   }
+}
+
+.trip-chat-card:hover .trip-chat-cover img {
+  transform: scale(1.04);
 }
 
 .trip-chat-info {
@@ -182,22 +195,26 @@
 
   h3 {
     font-family: $body-font;
-    font-size: 15px;
+    font-size: 18px;
     font-weight: 700;
     color: #263e2b;
-    margin: 0 0 5px;
+    margin: 0 0 8px;
+    overflow-wrap: anywhere;
   }
 
   p {
-    font-size: 12px;
+    font-size: 14px;
     color: #71806b;
     margin: 0;
+    line-height: 1.5;
   }
 }
 
 .trip-chat-arrow {
-  font-size: 14px;
+  font-size: 16px;
   color: #345a43;
+  margin-right: 8px;
+  flex-shrink: 0;
   transition: 0.2s ease;
 
   .trip-chat-card:hover & {
@@ -208,50 +225,100 @@
 // Empty state
 
 .trip-empty-chats {
-  padding: 40px 20px;
+  padding: 48px 24px;
   border: 1px dashed #92af94;
   border-radius: 12px;
   text-align: center;
 
   i {
-    font-size: 30px;
+    font-size: 36px;
     color: #345a43;
-    margin-bottom: 14px;
+    margin-bottom: 16px;
   }
 
   h3 {
     font-family: $body-font;
-    font-size: 16px;
+    font-size: 18px;
     font-weight: 700;
     margin-bottom: 8px;
   }
 
   p {
-    font-size: 13px;
+    font-size: 14px;
     margin: 0;
+  }
+}
+
+// Tablet
+
+@media (max-width: 900px) {
+  .trip-info-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .trip-info-card {
+    padding: 18px;
   }
 }
 
 // Mobile
 
-@media (max-width: 768px) {
+@media (max-width: 600px) {
   .trip-show-page {
-    padding: 20px 4px;
+    padding: 20px 0;
   }
 
   .trip-hero h1 {
-    font-size: 24px;
+    font-size: 26px;
+
+    i {
+      font-size: 20px;
+    }
   }
 
   .trip-info-grid {
     grid-template-columns: 1fr;
+    gap: 12px;
   }
 
   .trip-info-card {
-    padding: 14px;
+    padding: 16px;
+  }
+
+  .trip-chats-header {
+    h2 {
+      font-size: 18px;
+    }
+  }
+
+  .trip-new-chat-btn {
+    padding: 12px;
+    font-size: 12px;
   }
 
   .trip-chat-card {
-    padding: 12px;
+    padding: 10px;
+    gap: 12px;
+  }
+
+  .trip-chat-cover {
+    width: 90px;
+    height: 76px;
+  }
+
+  .trip-chat-info {
+    h3 {
+      font-size: 15px;
+    }
+
+    p {
+      font-size: 12px;
+    }
+  }
+
+  .trip-chat-arrow {
+    font-size: 12px;
+    margin-right: 2px;
   }
 }
