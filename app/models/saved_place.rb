@@ -5,10 +5,6 @@ class SavedPlace < ApplicationRecord
 
   validates :place_id, uniqueness: { scope: :trip_id }
 
-  validates :category, inclusion: {
-    in: %w[hotel restaurant attraction other]
-  }
-
   validates :rating, numericality: {
     greater_than_or_equal_to: 0,
     less_than_or_equal_to: 5
@@ -23,4 +19,8 @@ class SavedPlace < ApplicationRecord
     greater_than_or_equal_to: 0,
     less_than: 10_000_000_000
   }, allow_nil: true
+
+  validates :category, inclusion: {
+    in: %w[hotel restaurant attraction flight other]
+  }
 end
