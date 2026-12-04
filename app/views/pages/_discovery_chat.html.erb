@@ -1,0 +1,166 @@
+<section class="discovery-chat"
+         id="discovery-chat"
+         data-controller="discovery-loading"
+         data-action="turbo:before-cache@document->discovery-loading#hide turbo:submit-end->discovery-loading#hide">
+
+  <% active_session = session[:discovery_user_id] == current_user.id %>
+  <% messages = active_session ? (session[:discovery_messages] || []) : [] %>
+  <% recommendations = active_session ? (session[:discovery_recommendations] || []) : [] %>
+
+  <div class="discovery-header">
+    <div class="discovery-heading">
+      <i class="fa-solid fa-robot"></i>
+
+      <div>
+        <h2>Not sure where to go?</h2>
+        <p>Let RotaDex help you discover your next destination.</p>
+      </div>
+    </div>
+
+    <% if messages.any? %>
+      <%= button_to discovery_path,
+          method: :delete,
+          class: "discovery-reset",
+          title: "Start over",
+          aria: { label: "Start over" },
+          data: { discovery_loading_target: "button" } do %>
+
+        <i class="fa-solid fa-rotate-right"></i>
+
+      <% end %>
+    <% end %>
+  </div>
+
+  <% if messages.any? %>
+    <div class="discovery-messages">
+
+      <% messages.each do |message| %>
+
+        <div class="discovery-message discovery-message--<%= message["role"] %>">
+
+          <% if message["role"] == "assistant" %>
+            <%= markdown(message["content"]) %>
+          <% else %>
+            <%= message["content"] %>
+          <% end %>
+
+        </div>
+
+      <% end %>
+
+      <% if recommendations.any? %>
+
+        <div class="discovery-recommendations">
+
+          <% recommendations.each do |recommendation| %>
+
+            <%= button_to explore_discovery_path,
+                method: :post,
+                params: {
+                  destination: recommendation["destination"]
+                },
+                class: "discovery-destination",
+                form: {
+                  data: {
+                    action: "turbo:submit-start->discovery-loading#show"
+                  }
+                },
+                data: {
+                  discovery_loading_target: "button"
+                } do %>
+
+              <i class="fa-solid fa-location-dot"></i>
+
+              <div>
+                <strong><%= recommendation["destination"] %></strong>
+                <span>
+                  <%= pluralize(recommendation["duration"], "day") %>
+                </span>
+              </div>
+
+              <i class="fa-solid fa-arrow-right"></i>
+
+            <% end %>
+
+          <% end %>
+
+        </div>
+
+      <% end %>
+
+    </div>
+
+  <% else %>
+
+    <div class="discovery-prompts">
+
+      <% [
+        "Affordable destinations",
+        "Beach vacation",
+        "Weekend getaway",
+        "Adventure trips"
+      ].each do |prompt| %>
+
+        <%= button_to prompt,
+            discovery_path,
+            method: :post,
+            params: { content: prompt },
+            class: "discovery-prompt",
+            form: {
+              data: {
+                action: "turbo:submit-start->discovery-loading#show"
+              }
+            },
+            data: {
+              discovery_loading_target: "button"
+            } %>
+
+      <% end %>
+
+    </div>
+
+  <% end %>
+
+  <div class="discovery-thinking"
+       data-discovery-loading-target="indicator"
+       role="status"
+       hidden>
+
+    <i class="fa-solid fa-robot"></i>
+
+    <span>Thinking</span>
+
+    <div class="discovery-thinking-dots">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+  </div>
+
+  <%= form_with url: discovery_path,
+      method: :post,
+      class: "discovery-form",
+      data: {
+        action: "turbo:submit-start->discovery-loading#show"
+      } do |f| %>
+
+    <%= f.text_field :content,
+        placeholder: "Tell me about your ideal trip...",
+        autocomplete: "off",
+        maxlength: 1000,
+        required: true,
+        aria: { label: "Your ideal trip" } %>
+
+    <%= f.button type: "submit",
+        class: "discovery-send",
+        data: { discovery_loading_target: "button" },
+        aria: { label: "Send message" } do %>
+
+      <i class="fa-solid fa-paper-plane"></i>
+
+    <% end %>
+
+  <% end %>
+
+</section>

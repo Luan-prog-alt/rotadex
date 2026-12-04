@@ -1,6 +1,19 @@
 <div class="trip-form">
   <h2>PLAN YOUR NEXT TRIP</h2>
 
+  <% if @suggested_duration.present? %>
+    <div class="trip-duration-suggestion">
+      <i class="fa-regular fa-lightbulb"></i>
+
+      <span>
+        Suggested trip duration:
+        <strong>
+          <%= pluralize(@suggested_duration, "day") %>
+        </strong>
+      </span>
+    </div>
+  <% end %>
+
   <%= simple_form_for @trip do |f| %>
 
     <%= f.input :destination,
@@ -27,7 +40,8 @@
     </div>
 
     <div class="trip-form-actions">
-      <%= f.submit "PLAN MY TRIP", class: "plan-trip-button" %>
+      <%= f.submit "PLAN MY TRIP",
+          class: "plan-trip-button" %>
     </div>
 
   <% end %>

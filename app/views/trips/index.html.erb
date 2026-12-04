@@ -1,4 +1,3 @@
-
 <div class="trips-page">
 
   <div class="trips-header">
@@ -33,20 +32,36 @@
 
             <p>
               <i class="fa-regular fa-calendar"></i>
-              <%= trip.start_date.strftime("%b %d") %> –
-              <%= trip.end_date.strftime("%b %d, %Y") %>
+
+              <% if trip.dates_defined? %>
+                <%= trip.start_date.strftime("%b %d") %> –
+                <%= trip.end_date.strftime("%b %d, %Y") %>
+              <% else %>
+                Flexible dates
+              <% end %>
             </p>
 
             <p>
               <i class="fa-solid fa-user-group"></i>
-              <%= pluralize(trip.travelers, "traveler") %>
+
+              <% if trip.travelers.present? %>
+                <%= pluralize(trip.travelers, "traveler") %>
+              <% else %>
+                Travelers not defined
+              <% end %>
             </p>
 
             <p>
               <i class="fa-solid fa-wallet"></i>
-              <%= trip.currency %>
-              <%= number_with_delimiter(trip.budget.to_f.round(2)) %>
+
+              <% if trip.budget_defined? %>
+                <%= trip.currency %>
+                <%= number_with_delimiter(trip.budget.to_f.round(2)) %>
+              <% else %>
+                Budget not defined
+              <% end %>
             </p>
+
           </div>
 
           <i class="fa-solid fa-chevron-right trip-arrow"></i>

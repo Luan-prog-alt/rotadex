@@ -1,4 +1,3 @@
-
 <div class="trip-show-page">
 
   <div class="trip-hero">
@@ -19,45 +18,60 @@
       <div class="trip-info-card">
         <i class="fa-solid fa-calendar-days"></i>
         <span>Travel dates</span>
+
         <strong>
-          <%= @trip.start_date.strftime("%b %d, %Y") %> –
-          <%= @trip.end_date.strftime("%b %d, %Y") %>
+          <% if @trip.dates_defined? %>
+            <%= @trip.start_date.strftime("%b %d, %Y") %> –
+            <%= @trip.end_date.strftime("%b %d, %Y") %>
+          <% else %>
+            Flexible dates
+          <% end %>
         </strong>
       </div>
 
       <div class="trip-info-card">
         <i class="fa-solid fa-users"></i>
         <span>Travelers</span>
+
         <strong>
-          <%= pluralize(@trip.travelers, "traveler") %>
+          <% if @trip.travelers.present? %>
+            <%= pluralize(@trip.travelers, "traveler") %>
+          <% else %>
+            Not defined yet
+          <% end %>
         </strong>
       </div>
 
       <div class="trip-info-card">
         <i class="fa-solid fa-wallet"></i>
         <span>Budget</span>
+
         <strong>
-          <%= @trip.currency %>
-          <%= number_with_precision(@trip.budget,
-              precision: 2,
-              delimiter: ",",
-              strip_insignificant_zeros: true) %>
+          <% if @trip.budget_defined? %>
+            <%= @trip.currency %>
+            <%= number_with_precision(@trip.budget,
+                precision: 2,
+                delimiter: ",",
+                strip_insignificant_zeros: true) %>
+          <% else %>
+            Not defined yet
+          <% end %>
         </strong>
       </div>
 
       <%= link_to trip_saved_places_path(@trip),
-    class: "trip-info-card trip-saved-card" do %>
+          class: "trip-info-card trip-saved-card" do %>
 
-  <i class="fa-solid fa-heart"></i>
-  <span>Saved places</span>
+        <i class="fa-solid fa-heart"></i>
+        <span>Saved places</span>
 
-  <strong>
-    <%= pluralize(@trip.saved_places.count, "place") %>
-  </strong>
+        <strong>
+          <%= pluralize(@trip.saved_places.count, "place") %>
+        </strong>
 
-  <i class="fa-solid fa-chevron-right saved-card-arrow"></i>
+        <i class="fa-solid fa-chevron-right saved-card-arrow"></i>
 
-<% end %>
+      <% end %>
 
     </div>
 

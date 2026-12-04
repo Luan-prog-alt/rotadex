@@ -16,22 +16,25 @@
     <%= simple_form_for [chat, message],
         html: {
           data: {
-            action: "submit->chat-loading#show"
+            action: "turbo:submit-start->chat-loading#show"
           }
         } do |f| %>
 
       <%= f.input :content,
-              label: false,
-              placeholder: "Ask RotaDex about your trip...",
-              input_html: {
-                      rows: 1,
-                      data: {
-                      controller: "chat-input",
-                      action: "keydown->chat-input#submit"} } %>
+          label: false,
+          placeholder: "Ask RotaDex about your trip...",
+          input_html: {
+            rows: 1,
+            data: {
+              controller: "chat-input",
+              action: "keydown->chat-input#submit",
+              chat_loading_target: "input"
+            }
+          } %>
 
       <%= f.button :button,
           class: "chat-send-button",
-          data: { "chat-loading-target": "button" } do %>
+          data: { chat_loading_target: "button" } do %>
         <i class="fa-solid fa-paper-plane"></i>
       <% end %>
 

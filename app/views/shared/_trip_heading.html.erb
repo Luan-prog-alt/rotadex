@@ -1,0 +1,50 @@
+<div class="screen-trip-heading"
+     id="<%= dom_id(trip, :heading) %>">
+
+  <h1 class="screen-trip-title">
+    <i class="fa-solid fa-location-dot"></i>
+    <%= trip.destination %>
+  </h1>
+
+  <div class="screen-trip-meta">
+
+    <span>
+      <i class="fa-solid fa-calendar-days"></i>
+
+      <% if trip.dates_defined? %>
+        <%= trip.start_date.strftime("%b %d, %Y") %> –
+        <%= trip.end_date.strftime("%b %d, %Y") %>
+      <% else %>
+        Flexible dates
+      <% end %>
+    </span>
+
+    <span>
+      <i class="fa-solid fa-users"></i>
+
+      <% if trip.travelers.present? %>
+        <%= pluralize(trip.travelers, "traveler") %>
+      <% else %>
+        Travelers not defined
+      <% end %>
+    </span>
+
+    <span>
+      <i class="fa-solid fa-wallet"></i>
+
+      <% if trip.budget_defined? %>
+        <%= trip.currency %>
+        <%= number_with_precision(
+          trip.budget,
+          precision: 2,
+          delimiter: ",",
+          strip_insignificant_zeros: true
+        ) %>
+      <% else %>
+        Budget not defined
+      <% end %>
+    </span>
+
+  </div>
+
+</div>

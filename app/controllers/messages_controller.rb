@@ -15,28 +15,34 @@ class MessagesController < ApplicationController
     @message.role = "user"
 
     if @message.save
-      # Show the user's message immediately
+      Turbo::StreamsChannel.broadcast_remove_to(
+        @chat,
+        target: "chat_empty_state"
+      )
+
       Turbo::StreamsChannel.broadcast_append_to(
         @chat,
-        target: "messages",
+        target: "chat_message_list",
         partial: "chats/message",
         locals: { message: @message }
       )
 
-      # Create an empty assistant message that will be filled progressively
-      @assistant_message = @chat.messages.create(
+      @assistant_message = @chat.messages.create!(
         role: "assistant",
         content: ""
       )
 
       Turbo::StreamsChannel.broadcast_append_to(
         @chat,
-        target: "messages",
+        target: "chat_message_list",
         partial: "chats/message",
         locals: { message: @assistant_message }
       )
 
-      TravelAssistantService.new(@chat).reply(@message, @assistant_message)
+      TravelAssistantService.new(@chat).reply(
+        @message,
+        @assistant_message
+      )
 
       respond_to do |format|
         format.html { redirect_to chat_path(@chat) }
@@ -44,8 +50,19 @@ class MessagesController < ApplicationController
       end
     else
       respond_to do |format|
-        format.html { redirect_to chat_path(@chat), alert: "Message can't be blank." }
-        format.turbo_stream { redirect_to chat_path(@chat), alert: "Message can't be blank." }
+        format.html do
+          redirect_to chat_path(@chat),
+                      alert: "Message can't be blank.",
+                      status: :see_other
+        end
+
+        format.turbo_stream do
+          render turbo_stream: turbo_stream.replace(
+            "new_message_container",
+            partial: "chats/form",
+            locals: { chat: @chat, message: @message }
+          ), status: :unprocessable_entity
+        end
       end
     end
   end

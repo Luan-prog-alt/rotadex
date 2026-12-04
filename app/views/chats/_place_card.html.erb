@@ -9,12 +9,38 @@
              place: place,
              trip: trip %>
 
-  <% if place["thumbnail"].present? %>
-    <%= image_tag place["thumbnail"],
-        alt: place["name"],
-        class: "hotel-card-image",
-        loading: "lazy" %>
-  <% end %>
+  <div class="hotel-card-image-wrapper"
+       data-controller="image-fallback">
+
+    <% if place["thumbnail"].present? %>
+
+      <%= image_tag place["thumbnail"],
+          alt: place["name"],
+          class: "hotel-card-image",
+          loading: "lazy",
+          data: {
+            image_fallback_target: "image",
+            action: "error->image-fallback#show"
+          } %>
+
+    <% end %>
+
+    <div class="hotel-card-image hotel-card-placeholder"
+         data-image-fallback-target="placeholder"
+         <%= "hidden" if place["thumbnail"].present? %>>
+
+      <% case place["category"] %>
+      <% when "hotel" %>
+        <i class="fa-solid fa-bed"></i>
+      <% when "restaurant" %>
+        <i class="fa-solid fa-utensils"></i>
+      <% else %>
+        <i class="fa-solid fa-location-dot"></i>
+      <% end %>
+
+    </div>
+
+  </div>
 
   <div class="hotel-card-content">
 

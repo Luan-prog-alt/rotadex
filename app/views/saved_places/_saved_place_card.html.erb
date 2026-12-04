@@ -45,7 +45,7 @@
 
         <div class="saved-place-price-information">
 
-          <% if place.estimated_cost.present? %>
+          <% if place.estimated_cost.present? && @trip.currency.present? %>
 
             <span class="saved-place-price-label">
               <%= place.category == "hotel" ? "Estimated stay" : "Estimated cost" %>
@@ -60,6 +60,15 @@
               ) %>
             </strong>
 
+          <% elsif place.category == "hotel" &&
+                   (!@trip.dates_defined? ||
+                    @trip.travelers.blank? ||
+                    @trip.currency.blank?) %>
+
+            <span class="saved-place-price-unavailable">
+              Price pending travel details
+            </span>
+
           <% else %>
 
             <span class="saved-place-price-unavailable">
@@ -72,7 +81,7 @@
 
       </div>
 
-      <% if place.estimated_cost.present? %>
+      <% if place.estimated_cost.present? && @trip.currency.present? %>
 
         <% if place.category == "hotel" && details["nights"].present? %>
 
@@ -114,61 +123,69 @@
 
       <% end %>
 
-      <details class="saved-place-price-editor">
+      <% if @trip.budget_defined? %>
 
-        <summary>
-          <i class="fa-solid fa-pen"></i>
-          <%= place.estimated_cost.present? ? "Edit price" : "Add price" %>
-        </summary>
+        <details class="saved-place-price-editor">
 
-        <%= form_with model: [@trip, place],
-            method: :patch,
-            data: { turbo_stream: true },
-            class: "saved-place-cost-form" do |f| %>
+          <summary>
+            <i class="fa-solid fa-pen"></i>
+            <%= place.estimated_cost.present? ? "Edit price" : "Add price" %>
+          </summary>
 
-          <%= f.label :estimated_cost,
-              "Estimated total cost",
-              for: "estimated_cost_#{place.id}" %>
+          <%= form_with model: [@trip, place],
+              method: :patch,
+              data: { turbo_stream: true },
+              class: "saved-place-cost-form" do |f| %>
 
-          <div class="saved-place-cost-input">
+            <%= f.label :estimated_cost,
+                "Estimated total cost",
+                for: "estimated_cost_#{place.id}" %>
 
-            <span><%= @trip.currency %></span>
+            <div class="saved-place-cost-input">
 
-            <%= f.number_field :estimated_cost,
-                id: "estimated_cost_#{place.id}",
-                min: 0,
-                max: 9999999999.99,
-                step: 0.01,
-                placeholder: "Enter price",
-                class: "estimated-cost-field" %>
+              <span><%= @trip.currency %></span>
 
-            <%= f.submit "Save",
-                class: "save-cost-button" %>
+              <%= f.number_field :estimated_cost,
+                  id: "estimated_cost_#{place.id}",
+                  min: 0,
+                  max: 9999999999.99,
+                  step: 0.01,
+                  placeholder: "Enter price",
+                  class: "estimated-cost-field" %>
 
-          </div>
+              <%= f.submit "Save",
+                  class: "save-cost-button" %>
 
-        <% end %>
+            </div>
 
-      </details>
+          <% end %>
+
+        </details>
+
+      <% end %>
 
     </div>
 
-    <%= form_with model: [@trip, place],
-        method: :patch,
-        data: { turbo_stream: true },
-        class: "saved-place-budget-form" do |f| %>
+    <% if @trip.budget_defined? %>
 
-      <label class="saved-place-budget-option">
+      <%= form_with model: [@trip, place],
+          method: :patch,
+          data: { turbo_stream: true },
+          class: "saved-place-budget-form" do |f| %>
 
-        <%= f.check_box :included_in_budget,
-            id: "include_in_budget_#{place.id}",
-            onchange: "this.form.requestSubmit()" %>
+        <label class="saved-place-budget-option">
 
-        <span>
-          <%= place.included_in_budget? ? "Included in budget" : "Include in budget" %>
-        </span>
+          <%= f.check_box :included_in_budget,
+              id: "include_in_budget_#{place.id}",
+              onchange: "this.form.requestSubmit()" %>
 
-      </label>
+          <span>
+            <%= place.included_in_budget? ? "Included in budget" : "Include in budget" %>
+          </span>
+
+        </label>
+
+      <% end %>
 
     <% end %>
 
