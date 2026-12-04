@@ -42,23 +42,6 @@
         </strong>
       </div>
 
-      <div class="trip-info-card">
-        <i class="fa-solid fa-wallet"></i>
-        <span>Budget</span>
-
-        <strong>
-          <% if @trip.budget_defined? %>
-            <%= @trip.currency %>
-            <%= number_with_precision(@trip.budget,
-                precision: 2,
-                delimiter: ",",
-                strip_insignificant_zeros: true) %>
-          <% else %>
-            Not defined yet
-          <% end %>
-        </strong>
-      </div>
-
       <%= link_to trip_saved_places_path(@trip),
           class: "trip-info-card trip-saved-card" do %>
 
@@ -73,21 +56,22 @@
 
       <% end %>
 
-    <%= link_to trip_flights_path(@trip),
-      class: "trip-info-card trip-saved-card" do %>
+      <%= link_to trip_flights_path(@trip),
+          class: "trip-info-card trip-saved-card" do %>
 
-    <i class="fa-solid fa-plane"></i>
-    <span>Flights</span>
+        <i class="fa-solid fa-plane"></i>
+        <span>Flights</span>
+        <strong>Search flights</strong>
 
-    <strong>Search flights</strong>
+        <i class="fa-solid fa-chevron-right saved-card-arrow"></i>
 
-    <i class="fa-solid fa-chevron-right saved-card-arrow"></i>
-
-  <% end %>
+      <% end %>
 
     </div>
 
   </div>
+
+  <%= render "budget_overview", trip: @trip %>
 
   <div class="trip-chats-section">
 
