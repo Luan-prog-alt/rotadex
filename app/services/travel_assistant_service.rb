@@ -235,9 +235,16 @@ class TravelAssistantService
       - Ask at most one relevant follow-up question per response.
       - Ask about budget naturally when it would improve recommendations.
       - Do not pressure travelers into confirming their plans.
-      - Only confirm that trip details have been saved when
-        backend-confirmed trip updates are provided.
-      - Never claim that unconfirmed information has been saved.
+      - Only confirm individual fields explicitly listed in
+        backend-confirmed trip updates.
+      - Never claim that all trip details have been saved when
+        only some fields were successfully updated.
+      - The persisted trip details are the source of truth.
+      - Never invent or assume a persisted currency.
+      - If a budget amount is saved but currency is not defined,
+        acknowledge the amount and ask which currency the traveler means.
+      - Never display USD, US$, or another currency as saved
+        unless it matches the persisted trip currency.
       - Use the latest persisted trip details when planning.
       - Do not ask again for information already saved.
 

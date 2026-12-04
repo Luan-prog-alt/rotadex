@@ -146,21 +146,30 @@ class TripDetailsService
       - Budget means the total trip budget.
       - Do not confuse individual expenses with the total budget.
       - Do not convert currencies.
-      - Recognize official currency names, abbreviations and
-         common informal expressions.
-      - Normalize recognized currencies to their ISO currency codes.
+      - Recognize currency names and informal expressions in any language.
+      - Normalize currencies to their ISO currency codes.
+      - When the user explicitly provides a budget with a currency,
+        extract both budget and currency.
+      - Interpret generic dollars, dólar, dólares, dolar, dolares,
+        US$, and dollar amounts as USD unless another dollar currency
+        is explicitly specified.
+      - A specific currency name takes priority over generic expressions.
       - Examples:
-      - Aussie money, Aussie dollars, Australian dollars: AUD
-      - US dollars, American dollars, bucks (when clearly USD): USD
-      - Euros: EUR
-      - British pounds, pounds sterling, quid: GBP
-      - Brazilian reais, reais: BRL
-      - Canadian dollars: CAD
-      - Japanese yen: JPY
-      - Swiss francs: CHF
-      - Mexican pesos: MXN
+        - 30000 dolares: budget 30000, currency USD
+        - 30 mil dólares: budget 30000, currency USD
+        - 30k dollars: budget 30000, currency USD
+        - US dollars, American dollars, USD: USD
+        - Aussie money, Aussie dollars, Australian dollars: AUD
+        - Canadian dollars: CAD
+        - Euros, euro: EUR
+        - British pounds, pounds sterling, quid, libras: GBP
+        - Brazilian reais, reais, R$: BRL
+        - Japanese yen, ienes: JPY
+        - Swiss francs, francos suíços: CHF
+        - Mexican pesos, pesos mexicanos: MXN
       - Do not infer currency solely from the travel destination.
-      - Do not guess ambiguous currencies or dates.
+      - If no currency is mentioned, preserve the existing currency.
+      - Do not guess other ambiguous currencies or dates.
       - Preserve existing values unless the user explicitly changes them.
       - Never modify the destination.
       - Omit missing or uncertain fields.
