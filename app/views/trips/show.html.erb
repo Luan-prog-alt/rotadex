@@ -59,6 +59,18 @@
 
 <% end %>
 
+    <%= link_to trip_flights_path(@trip),
+      class: "trip-info-card trip-saved-card" do %>
+
+    <i class="fa-solid fa-plane"></i>
+    <span>Flights</span>
+
+    <strong>Search flights</strong>
+
+    <i class="fa-solid fa-chevron-right saved-card-arrow"></i>
+
+  <% end %>
+
     </div>
 
   </div>
