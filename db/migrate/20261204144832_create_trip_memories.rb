@@ -1,5 +1,7 @@
 class CreateTripMemories < ActiveRecord::Migration[8.1]
   def change
+    enable_extension "vector" unless extension_enabled?("vector")
+
     create_table :trip_memories do |t|
       t.references :trip, null: false, foreign_key: true
       t.references :user, null: false, foreign_key: true
