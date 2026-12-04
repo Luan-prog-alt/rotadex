@@ -1,6 +1,7 @@
 <% planned_places = @saved_places.select(&:included_in_budget?) %>
 
 <% categories = {
+  "flight" => ["Flights", "fa-plane"],
   "hotel" => ["Hotels", "fa-bed"],
   "restaurant" => ["Restaurants", "fa-utensils"],
   "attraction" => ["Attractions", "fa-ticket"],

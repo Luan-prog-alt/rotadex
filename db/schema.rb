@@ -10,9 +10,10 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_04_044026) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_04_152306) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+  enable_extension "vector"
 
   create_table "chats", force: :cascade do |t|
     t.string "title"
@@ -65,6 +66,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_04_044026) do
     t.index ["created_at"], name: "index_solid_cable_messages_on_created_at"
   end
 
+  create_table "trip_memories", force: :cascade do |t|
+    t.bigint "trip_id"
+    t.bigint "user_id", null: false
+    t.text "content"
+    t.string "source"
+    t.vector "embedding", limit: 1536
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["trip_id"], name: "index_trip_memories_on_trip_id"
+    t.index ["user_id"], name: "index_trip_memories_on_user_id"
+  end
+
   create_table "trips", force: :cascade do |t|
     t.string "title"
     t.string "destination"
@@ -96,5 +109,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_04_044026) do
   add_foreign_key "chats", "trips"
   add_foreign_key "messages", "chats"
   add_foreign_key "saved_places", "trips"
+  add_foreign_key "trip_memories", "trips"
+  add_foreign_key "trip_memories", "users"
   add_foreign_key "trips", "users"
 end

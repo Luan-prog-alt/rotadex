@@ -44,6 +44,12 @@ class MessagesController < ApplicationController
         @assistant_message
       )
 
+      begin
+        TripMemoryWriter.new(@chat).call
+      rescue StandardError => e
+        Rails.logger.error("Trip memory extraction failed: #{e.message}")
+      end
+
       respond_to do |format|
         format.html { redirect_to chat_path(@chat) }
         format.turbo_stream

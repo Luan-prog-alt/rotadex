@@ -4,6 +4,7 @@ class Trip < ApplicationRecord
   has_many :chats, dependent: :destroy
   has_many :messages, through: :chats
   has_many :saved_places, dependent: :destroy
+  has_many :trip_memories, dependent: :destroy
 
   validates :destination, presence: true
 
