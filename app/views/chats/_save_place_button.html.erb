@@ -1,13 +1,16 @@
 <% if place["place_id"].present? %>
   <% saved_place = trip.saved_places.find_by(place_id: place["place_id"]) %>
 
-  <div class="save-place-action"
+  <div id="save_place_<%= trip.id %>_<%= place['place_id'] %>"
+       class="save-place-action"
        data-action="click->place-card#stopPropagation">
 
     <% if saved_place %>
 
       <%= button_to trip_saved_place_path(trip, saved_place),
           method: :delete,
+          params: { source: "recommendations" },
+          form: { data: { turbo_stream: true } },
           class: "save-place-button is-saved",
           title: "Remove from saved places",
           aria: { label: "Remove #{place['name']} from saved places" } do %>
@@ -20,7 +23,11 @@
 
       <%= button_to trip_saved_places_path(trip),
           method: :post,
-          params: { place_id: place["place_id"] },
+          params: {
+            place_id: place["place_id"],
+            source: "recommendations"
+          },
+          form: { data: { turbo_stream: true } },
           class: "save-place-button",
           title: "Save place",
           aria: { label: "Save #{place['name']}" } do %>

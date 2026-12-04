@@ -7,7 +7,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
 
-    > .screen-back-button {
+    >.screen-back-button {
       justify-self: end;
     }
   }
@@ -346,7 +346,7 @@
   align-items: center;
   gap: 6px;
 
-  > span {
+  >span {
     font-size: 11px;
     font-weight: 600;
     color: #71806b;
@@ -452,7 +452,7 @@
   border: 1px dashed #92af94;
   border-radius: 12px;
 
-  > i {
+  >i {
     font-size: 28px;
     margin-bottom: 12px;
   }
@@ -470,9 +470,9 @@
   }
 }
 
-// Budget assistant
+// Budget planner
 
-.budget-assistant-panel {
+.budget-planner-panel {
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -481,7 +481,7 @@
   border-left: 1px solid rgba(48, 79, 54, 0.2);
 }
 
-.budget-assistant-header {
+.budget-planner-header {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -500,18 +500,198 @@
   }
 }
 
-.budget-assistant-messages {
+.budget-planner-content {
   display: flex;
   flex-direction: column;
   flex: 1;
   min-height: 0;
-  gap: 12px;
+  gap: 16px;
   overflow-y: auto;
+  padding-right: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: #718b70 transparent;
+}
+
+// Budget overview
+
+.budget-overview {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 18px;
+  background-color: #f1f5ed;
+  border: 1px solid #c5d5bd;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.budget-overview-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  color: #263e2b;
+
+  span {
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  strong {
+    font-size: 24px;
+  }
+}
+
+.budget-progress-track {
+  height: 12px;
+  background-color: #d1e2cf;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.budget-progress-fill {
+  height: 100%;
+  background-color: #345a43;
+  border-radius: 20px;
+  transition: width 0.3s ease;
+
+  &.is-over-budget {
+    background-color: #c64c4c;
+  }
+}
+
+.budget-overview-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+  font-size: 11px;
+  color: #526b50;
+}
+
+.budget-over-limit {
+  margin: 12px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #c64c4c;
+}
+
+// Expense breakdown
+
+.budget-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  >h3 {
+    font-family: $body-font;
+    font-size: 15px;
+    font-weight: 700;
+    color: #263e2b;
+    margin: 0 0 4px;
+  }
+}
+
+.budget-category-card {
+  padding: 14px;
+  background-color: #f1f5ed;
+  border: 1px solid #c5d5bd;
+  border-radius: 10px;
+}
+
+.budget-category-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  >strong {
+    font-size: 15px;
+    color: #345a43;
+    text-align: right;
+  }
+}
+
+.budget-category-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  >i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    background-color: #d1e2cf;
+    color: #345a43;
+    border-radius: 8px;
+    font-size: 15px;
+  }
+
+  h4 {
+    font-family: $body-font;
+    font-size: 13px;
+    font-weight: 700;
+    color: #263e2b;
+    margin: 0 0 3px;
+  }
+
+  span {
+    font-size: 11px;
+    color: #71806b;
+  }
+}
+
+.budget-expense-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 10px;
+  margin-top: 10px;
+  border-top: 1px solid rgba(48, 79, 54, 0.15);
+  font-size: 12px;
+  color: #526b50;
+
+  >span:first-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  strong {
+    flex-shrink: 0;
+    font-size: 12px;
+    color: #263e2b;
+  }
+}
+
+.budget-price-pending {
+  flex-shrink: 0;
+  font-size: 11px;
+  color: #75643b;
+}
+
+// Empty state
+
+.budget-planner-empty {
+  padding: 20px;
+  text-align: center;
+  border: 1px dashed #92af94;
+  border-radius: 10px;
+  color: #71806b;
+
+  i {
+    font-size: 24px;
+    margin-bottom: 10px;
+  }
 
   p {
+    font-size: 12px;
+    line-height: 1.5;
     margin: 0;
-    font-size: 14px;
-    line-height: 1.6;
   }
 }
 
@@ -542,12 +722,16 @@
     padding-right: 0;
   }
 
-  .budget-assistant-panel {
+  .budget-planner-panel {
     padding-left: 0;
     padding-top: 20px;
     border-left: none;
     border-top: 1px solid rgba(48, 79, 54, 0.2);
-    min-height: 300px;
+  }
+
+  .budget-planner-content {
+    overflow: visible;
+    padding-right: 0;
   }
 
   .saved-place-card {

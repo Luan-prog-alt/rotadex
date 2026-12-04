@@ -1,0 +1,12 @@
+<%= turbo_stream.replace dom_id(@saved_place),
+    partial: "saved_places/saved_place_card",
+    locals: { place: @saved_place } %>
+
+<%= turbo_stream.replace "budget_summary",
+    partial: "saved_places/budget_summary" %>
+
+<%= turbo_stream.replace "budget_warning",
+    partial: "saved_places/budget_warning" %>
+
+<%= turbo_stream.replace "budget_planner",
+    partial: "saved_places/budget_planner" %>

@@ -40,9 +40,13 @@ class SavedPlacesController < ApplicationController
     if @saved_place.save
       fetch_place_pricing(@saved_place)
 
-      redirect_back fallback_location: trip_path(@trip),
-                    notice: "Place saved successfully.",
-                    status: :see_other
+      if recommendation_stream?
+        render_save_button(place)
+      else
+        redirect_back fallback_location: trip_path(@trip),
+                      notice: "Place saved successfully.",
+                      status: :see_other
+      end
     else
       redirect_back fallback_location: trip_path(@trip),
                     alert: "Could not save this place.",
@@ -64,9 +68,17 @@ class SavedPlacesController < ApplicationController
     end
 
     if @saved_place.save
-      redirect_to trip_saved_places_path(@trip),
-                  notice: "Budget updated.",
-                  status: :see_other
+      @saved_places = @trip.saved_places.order(created_at: :desc)
+
+      respond_to do |format|
+        format.turbo_stream
+
+        format.html do
+          redirect_to trip_saved_places_path(@trip),
+                      notice: "Budget updated.",
+                      status: :see_other
+        end
+      end
     else
       redirect_to trip_saved_places_path(@trip),
                   alert: @saved_place.errors.full_messages.to_sentence,
@@ -77,10 +89,27 @@ class SavedPlacesController < ApplicationController
   def destroy
     @saved_place = @trip.saved_places.find(params[:id])
 
+    place = {
+      "place_id" => @saved_place.place_id,
+      "name" => @saved_place.name
+    }
+
     if @saved_place.destroy
-      redirect_back fallback_location: trip_saved_places_path(@trip),
-                    notice: "Place removed from saved places.",
-                    status: :see_other
+      if recommendation_stream?
+        render_save_button(place)
+
+      elsif params[:source] == "saved_places" &&
+            request.format.turbo_stream?
+
+        @saved_places = @trip.saved_places.order(created_at: :desc)
+
+        render :destroy, formats: [:turbo_stream]
+
+      else
+        redirect_back fallback_location: trip_saved_places_path(@trip),
+                      notice: "Place removed from saved places.",
+                      status: :see_other
+      end
     else
       redirect_back fallback_location: trip_saved_places_path(@trip),
                     alert: "Could not remove this place.",
@@ -98,6 +127,22 @@ class SavedPlacesController < ApplicationController
     params.require(:saved_place).permit(
       :estimated_cost,
       :included_in_budget
+    )
+  end
+
+  def recommendation_stream?
+    params[:source] == "recommendations" &&
+      request.format.turbo_stream?
+  end
+
+  def render_save_button(place)
+    render turbo_stream: turbo_stream.replace(
+      "save_place_#{@trip.id}_#{place['place_id']}",
+      partial: "chats/save_place_button",
+      locals: {
+        trip: @trip,
+        place: place
+      }
     )
   end
 
