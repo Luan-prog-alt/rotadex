@@ -1,0 +1,771 @@
+// Saved places screen
+
+.pokedex-screen:has(.saved-places-page) {
+  overflow: hidden;
+
+  .screen-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+
+    >.screen-back-button {
+      justify-self: end;
+    }
+  }
+
+  .screen-navigation {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .screen-trip-title {
+    font-family: $body-font;
+    font-size: 20px;
+    font-weight: 700;
+    text-align: center;
+    margin: 0;
+
+    i {
+      font-size: 16px;
+      margin-right: 6px;
+    }
+  }
+
+  .screen-trip-meta {
+    text-transform: capitalize;
+  }
+}
+
+// Saved places page
+
+.pokedex-screen .saved-places-page {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 20px;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding-top: 20px;
+  overflow: hidden;
+  font-family: $body-font;
+
+  .trip-info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    flex: 0 0 auto;
+    gap: 16px;
+    margin: 0;
+  }
+
+  .trip-info-card {
+    padding: 14px 18px;
+    gap: 6px;
+
+    i {
+      font-size: 18px;
+      margin-bottom: 2px;
+    }
+
+    span {
+      font-size: 12px;
+    }
+
+    strong {
+      font-size: 16px;
+    }
+
+    &.over-budget {
+      background-color: #f5e2df;
+      border-color: #c64c4c;
+
+      strong,
+      i {
+        color: #c64c4c;
+      }
+    }
+  }
+}
+
+// Workspace
+
+.saved-places-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding-top: 16px;
+  border-top: 1px solid rgba(48, 79, 54, 0.2);
+}
+
+// Saved places panel
+
+.saved-places-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.saved-places-panel-header {
+  margin-bottom: 16px;
+
+  h2 {
+    font-family: $body-font;
+    font-size: 18px;
+    font-weight: 700;
+    color: #263e2b;
+    margin: 0 0 4px;
+  }
+
+  p {
+    font-size: 12px;
+    color: #71806b;
+    margin: 0;
+  }
+}
+
+.saved-places-list {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 12px;
+  overflow-y: auto;
+  min-height: 0;
+  padding-right: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: #718b70 transparent;
+}
+
+// Saved place cards
+
+.saved-place-card {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  flex-shrink: 0;
+  gap: 14px;
+  padding: 12px;
+  background-color: #f1f5ed;
+  border: 1px solid #c5d5bd;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: 0.2s ease;
+
+  &:hover {
+    border-color: #345a43;
+    box-shadow: 0 4px 12px rgba(38, 62, 43, 0.12);
+  }
+
+  .save-place-action {
+    top: 10px;
+    right: 10px;
+  }
+
+  .hotel-card-rating {
+    font-size: 12px;
+    margin-bottom: 4px;
+  }
+
+  .hotel-card-address {
+    font-size: 11px;
+    line-height: 1.4;
+    margin-bottom: 4px;
+  }
+
+  .hotel-card-link {
+    font-size: 11px;
+  }
+}
+
+.saved-place-image {
+  display: block;
+  width: 130px;
+  height: 145px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.saved-place-content {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+
+  h3 {
+    font-family: $body-font;
+    font-size: 15px;
+    font-weight: 700;
+    color: #263e2b;
+    margin: 5px 0 6px;
+    padding-right: 36px;
+    overflow-wrap: anywhere;
+  }
+}
+
+.saved-place-category {
+  display: inline-block;
+  background-color: #d1e2cf;
+  color: #345a43;
+  border-radius: 12px;
+  padding: 3px 9px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+// Pricing
+
+.saved-place-pricing {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(48, 79, 54, 0.15);
+}
+
+.saved-place-price-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.saved-place-price-information {
+  min-width: 0;
+}
+
+.saved-place-price-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  color: #71806b;
+  margin-bottom: 2px;
+}
+
+.saved-place-price {
+  display: block;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #365c3b;
+}
+
+.saved-place-price-meta {
+  font-size: 11px;
+  color: #526b50;
+  line-height: 1.5;
+  margin: 4px 0 0;
+}
+
+.saved-place-price-source {
+  font-size: 10px;
+  color: #71806b;
+  margin: 4px 0 0;
+}
+
+.saved-place-price-notice {
+  font-size: 10px;
+  line-height: 1.4;
+  color: #75643b;
+  margin: 4px 0 0;
+
+  i {
+    margin-right: 3px;
+  }
+}
+
+.saved-place-price-unavailable {
+  display: block;
+  font-size: 12px;
+  color: #71806b;
+}
+
+// Price editor
+
+.saved-place-price-editor {
+  margin-top: 7px;
+
+  summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #345a43;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:hover {
+      color: #203824;
+      text-decoration: underline;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #345a43;
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+
+    i {
+      font-size: 10px;
+    }
+  }
+
+  &[open] {
+    summary {
+      margin-bottom: 8px;
+    }
+  }
+}
+
+.saved-place-cost-form {
+  margin: 0;
+  padding: 8px;
+  background-color: #e4ede0;
+  border: 1px solid #c5d5bd;
+  border-radius: 8px;
+
+  label {
+    display: block;
+    font-size: 10px;
+    font-weight: 600;
+    color: #526b50;
+    margin-bottom: 6px;
+  }
+}
+
+.saved-place-cost-input {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  >span {
+    font-size: 11px;
+    font-weight: 600;
+    color: #71806b;
+  }
+}
+
+.estimated-cost-field {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding: 7px 8px;
+  background-color: #ffffff;
+  border: 1px solid #92af94;
+  border-radius: 6px;
+  font-family: $body-font;
+  font-size: 12px;
+  color: #263e2b;
+
+  &:focus {
+    outline: 2px solid #92af94;
+    border-color: #345a43;
+  }
+}
+
+.save-cost-button {
+  padding: 7px 12px;
+  background-color: #345a43;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-family: $body-font;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+
+  &:hover {
+    background-color: #203824;
+  }
+}
+
+// Budget selection
+
+.saved-place-budget-form {
+  margin: 10px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid rgba(48, 79, 54, 0.15);
+}
+
+.saved-place-budget-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  cursor: pointer;
+
+  input[type="checkbox"] {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    margin: 0;
+    accent-color: #345a43;
+    cursor: pointer;
+  }
+
+  span {
+    font-size: 12px;
+    font-weight: 500;
+    color: #526b50;
+  }
+
+  &:has(input:checked) {
+    span {
+      color: #263e2b;
+      font-weight: 700;
+    }
+  }
+}
+
+// Budget warning
+
+.budget-warning {
+  flex-shrink: 0;
+  padding: 8px 10px;
+  margin: 0 0 10px;
+  background-color: #eee8d4;
+  color: #75643b;
+  border-radius: 6px;
+  font-size: 11px;
+  line-height: 1.5;
+
+  i {
+    margin-right: 4px;
+  }
+}
+
+// Empty state
+
+.saved-places-empty {
+  padding: 32px 20px;
+  text-align: center;
+  color: #71806b;
+  border: 1px dashed #92af94;
+  border-radius: 12px;
+
+  >i {
+    font-size: 28px;
+    margin-bottom: 12px;
+  }
+
+  h3 {
+    font-family: $body-font;
+    font-size: 16px;
+    font-weight: 700;
+    color: #263e2b;
+  }
+
+  p {
+    font-size: 13px;
+    margin-bottom: 0;
+  }
+}
+
+// Budget planner
+
+.budget-planner-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding-left: 24px;
+  border-left: 1px solid rgba(48, 79, 54, 0.2);
+}
+
+.budget-planner-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  color: #263e2b;
+
+  h2 {
+    font-family: $body-font;
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  i {
+    font-size: 20px;
+  }
+}
+
+.budget-planner-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  gap: 16px;
+  overflow-y: auto;
+  padding-right: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: #718b70 transparent;
+}
+
+// Budget overview
+
+.budget-overview {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 18px;
+  background-color: #f1f5ed;
+  border: 1px solid #c5d5bd;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.budget-overview-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  color: #263e2b;
+
+  span {
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  strong {
+    font-size: 24px;
+  }
+}
+
+.budget-progress-track {
+  height: 12px;
+  background-color: #d1e2cf;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.budget-progress-fill {
+  height: 100%;
+  background-color: #345a43;
+  border-radius: 20px;
+  transition: width 0.3s ease;
+
+  &.is-over-budget {
+    background-color: #c64c4c;
+  }
+}
+
+.budget-overview-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+  font-size: 11px;
+  color: #526b50;
+}
+
+.budget-over-limit {
+  margin: 12px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #c64c4c;
+}
+
+// Expense breakdown
+
+.budget-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  >h3 {
+    font-family: $body-font;
+    font-size: 15px;
+    font-weight: 700;
+    color: #263e2b;
+    margin: 0 0 4px;
+  }
+}
+
+.budget-category-card {
+  padding: 14px;
+  background-color: #f1f5ed;
+  border: 1px solid #c5d5bd;
+  border-radius: 10px;
+}
+
+.budget-category-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  >strong {
+    font-size: 15px;
+    color: #345a43;
+    text-align: right;
+  }
+}
+
+.budget-category-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  >i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    background-color: #d1e2cf;
+    color: #345a43;
+    border-radius: 8px;
+    font-size: 15px;
+  }
+
+  h4 {
+    font-family: $body-font;
+    font-size: 13px;
+    font-weight: 700;
+    color: #263e2b;
+    margin: 0 0 3px;
+  }
+
+  span {
+    font-size: 11px;
+    color: #71806b;
+  }
+}
+
+.budget-expense-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 10px;
+  margin-top: 10px;
+  border-top: 1px solid rgba(48, 79, 54, 0.15);
+  font-size: 12px;
+  color: #526b50;
+
+  >span:first-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  strong {
+    flex-shrink: 0;
+    font-size: 12px;
+    color: #263e2b;
+  }
+}
+
+.budget-price-pending {
+  flex-shrink: 0;
+  font-size: 11px;
+  color: #75643b;
+}
+
+// Empty state
+
+.budget-planner-empty {
+  padding: 20px;
+  text-align: center;
+  border: 1px dashed #92af94;
+  border-radius: 10px;
+  color: #71806b;
+
+  i {
+    font-size: 24px;
+    margin-bottom: 10px;
+  }
+
+  p {
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 0;
+  }
+}
+
+// Responsive
+
+@media (max-width: 768px) {
+  .pokedex-screen:has(.saved-places-page) {
+    overflow-y: auto;
+  }
+
+  .pokedex-screen .saved-places-page {
+    flex: 0 0 auto;
+    overflow: visible;
+
+    .trip-info-grid {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+  }
+
+  .saved-places-workspace {
+    grid-template-columns: 1fr;
+    overflow: visible;
+  }
+
+  .saved-places-list {
+    overflow: visible;
+    padding-right: 0;
+  }
+
+  .budget-planner-panel {
+    padding-left: 0;
+    padding-top: 20px;
+    border-left: none;
+    border-top: 1px solid rgba(48, 79, 54, 0.2);
+  }
+
+  .budget-planner-content {
+    overflow: visible;
+    padding-right: 0;
+  }
+
+  .saved-place-card {
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .saved-place-image {
+    width: 100px;
+    height: 120px;
+  }
+
+  .saved-place-price {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 420px) {
+  .saved-place-image {
+    width: 75px;
+    height: 95px;
+  }
+
+  .saved-place-content {
+    h3 {
+      font-size: 13px;
+    }
+  }
+
+  .saved-place-cost-input {
+    flex-wrap: wrap;
+
+    .save-cost-button {
+      width: 100%;
+    }
+  }
+}

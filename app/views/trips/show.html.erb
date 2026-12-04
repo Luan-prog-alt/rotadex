@@ -45,6 +45,20 @@
         </strong>
       </div>
 
+      <%= link_to trip_saved_places_path(@trip),
+    class: "trip-info-card trip-saved-card" do %>
+
+  <i class="fa-solid fa-heart"></i>
+  <span>Saved places</span>
+
+  <strong>
+    <%= pluralize(@trip.saved_places.count, "place") %>
+  </strong>
+
+  <i class="fa-solid fa-chevron-right saved-card-arrow"></i>
+
+<% end %>
+
     </div>
 
   </div>

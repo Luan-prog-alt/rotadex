@@ -1,0 +1,193 @@
+<% details = place.price_details || {} %>
+
+<article class="saved-place-card" id="<%= dom_id(place) %>">
+
+  <% if place.thumbnail.present? %>
+    <%= image_tag place.thumbnail,
+        alt: place.name,
+        class: "saved-place-image",
+        loading: "lazy" %>
+  <% end %>
+
+  <div class="saved-place-content">
+
+    <span class="saved-place-category">
+      <%= place.category.capitalize %>
+    </span>
+
+    <h3><%= place.name %></h3>
+
+    <% if place.rating.present? %>
+      <div class="hotel-card-rating">
+        <i class="fa-solid fa-star"></i>
+        <%= place.rating %>
+      </div>
+    <% end %>
+
+    <% if place.address.present? %>
+      <p class="hotel-card-address">
+        <i class="fa-solid fa-location-dot"></i>
+        <%= place.address %>
+      </p>
+    <% end %>
+
+    <% if place.website.present? %>
+      <%= link_to "Visit website",
+          place.website,
+          target: "_blank",
+          rel: "noopener noreferrer",
+          class: "hotel-card-link" %>
+    <% end %>
+
+    <div class="saved-place-pricing">
+
+      <div class="saved-place-price-summary">
+
+        <div class="saved-place-price-information">
+
+          <% if place.estimated_cost.present? %>
+
+            <span class="saved-place-price-label">
+              <%= place.category == "hotel" ? "Estimated stay" : "Estimated cost" %>
+            </span>
+
+            <strong class="saved-place-price">
+              <%= @trip.currency %>
+              <%= number_with_precision(
+                  place.estimated_cost,
+                  precision: 2,
+                  delimiter: ","
+              ) %>
+            </strong>
+
+          <% else %>
+
+            <span class="saved-place-price-unavailable">
+              Price unavailable
+            </span>
+
+          <% end %>
+
+        </div>
+
+      </div>
+
+      <% if place.estimated_cost.present? %>
+
+        <% if place.category == "hotel" && details["nights"].present? %>
+
+          <p class="saved-place-price-meta">
+            <%= pluralize(details["nights"], "night") %>
+            ·
+            <%= pluralize(details["travelers"], "traveler") %>
+
+            <% if details["nightly_rate"].present? %>
+              · <%= @trip.currency %>
+              <%= number_with_precision(
+                  details["nightly_rate"],
+                  precision: 2,
+                  delimiter: ","
+              ) %>/night
+            <% end %>
+          </p>
+
+        <% end %>
+
+        <% if place.price_source.present? %>
+          <p class="saved-place-price-source">
+            <%= place.price_source %>
+
+            <% if details["pricing_type"] == "projected" %>
+              · Projected rate
+            <% elsif details["pricing_type"] == "quoted" %>
+              · Rate for your dates
+            <% end %>
+          </p>
+        <% end %>
+
+        <% if details["pricing_type"] == "projected" %>
+          <p class="saved-place-price-notice">
+            <i class="fa-solid fa-circle-info"></i>
+            Actual rates may vary.
+          </p>
+        <% end %>
+
+      <% end %>
+
+      <details class="saved-place-price-editor">
+
+        <summary>
+          <i class="fa-solid fa-pen"></i>
+          <%= place.estimated_cost.present? ? "Edit price" : "Add price" %>
+        </summary>
+
+        <%= form_with model: [@trip, place],
+            method: :patch,
+            data: { turbo_stream: true },
+            class: "saved-place-cost-form" do |f| %>
+
+          <%= f.label :estimated_cost,
+              "Estimated total cost",
+              for: "estimated_cost_#{place.id}" %>
+
+          <div class="saved-place-cost-input">
+
+            <span><%= @trip.currency %></span>
+
+            <%= f.number_field :estimated_cost,
+                id: "estimated_cost_#{place.id}",
+                min: 0,
+                max: 9999999999.99,
+                step: 0.01,
+                placeholder: "Enter price",
+                class: "estimated-cost-field" %>
+
+            <%= f.submit "Save",
+                class: "save-cost-button" %>
+
+          </div>
+
+        <% end %>
+
+      </details>
+
+    </div>
+
+    <%= form_with model: [@trip, place],
+        method: :patch,
+        data: { turbo_stream: true },
+        class: "saved-place-budget-form" do |f| %>
+
+      <label class="saved-place-budget-option">
+
+        <%= f.check_box :included_in_budget,
+            id: "include_in_budget_#{place.id}",
+            onchange: "this.form.requestSubmit()" %>
+
+        <span>
+          <%= place.included_in_budget? ? "Included in budget" : "Include in budget" %>
+        </span>
+
+      </label>
+
+    <% end %>
+
+  </div>
+
+  <div class="save-place-action">
+
+    <%= button_to trip_saved_place_path(@trip, place),
+        method: :delete,
+        params: { source: "saved_places" },
+        form: { data: { turbo_stream: true } },
+        class: "save-place-button is-saved",
+        title: "Remove saved place",
+        aria: { label: "Remove saved place" } do %>
+
+      <i class="fa-solid fa-heart"></i>
+
+    <% end %>
+
+  </div>
+
+</article>

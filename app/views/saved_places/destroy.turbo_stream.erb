@@ -1,0 +1,28 @@
+<%= turbo_stream.remove dom_id(@saved_place) %>
+
+<%= turbo_stream.update "saved_places_count" do %>
+  <%= pluralize(@saved_places.count, "place") %>
+<% end %>
+
+<%= turbo_stream.replace "budget_summary",
+    partial: "saved_places/budget_summary" %>
+
+<%= turbo_stream.replace "budget_warning",
+    partial: "saved_places/budget_warning" %>
+
+<%= turbo_stream.replace "budget_planner",
+    partial: "saved_places/budget_planner" %>
+
+<% if @saved_places.empty? %>
+
+  <%= turbo_stream.update "saved_places_list" do %>
+
+    <div class="saved-places-empty">
+      <i class="fa-regular fa-heart"></i>
+      <h3>No saved places yet</h3>
+      <p>Explore your recommendations and save your favorite places.</p>
+    </div>
+
+  <% end %>
+
+<% end %>

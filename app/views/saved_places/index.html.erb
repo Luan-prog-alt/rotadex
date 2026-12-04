@@ -1,0 +1,47 @@
+<div class="saved-places-page">
+
+  <%= render "budget_summary" %>
+
+  <div class="saved-places-workspace">
+
+    <section class="saved-places-panel">
+
+      <div class="saved-places-panel-header">
+        <h2>Your saved places</h2>
+
+        <p id="saved_places_count">
+          <%= pluralize(@saved_places.count, "place") %>
+        </p>
+      </div>
+
+      <%= render "budget_warning" %>
+
+      <div class="saved-places-list" id="saved_places_list">
+
+        <% if @saved_places.any? %>
+
+          <% @saved_places.each do |place| %>
+
+            <%= render "saved_place_card", place: place %>
+
+          <% end %>
+
+        <% else %>
+
+          <div class="saved-places-empty">
+            <i class="fa-regular fa-heart"></i>
+            <h3>No saved places yet</h3>
+            <p>Explore your recommendations and save your favorite places.</p>
+          </div>
+
+        <% end %>
+
+      </div>
+
+    </section>
+
+    <%= render "budget_planner" %>
+
+  </div>
+
+</div>

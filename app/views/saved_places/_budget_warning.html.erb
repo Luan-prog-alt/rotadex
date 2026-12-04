@@ -1,0 +1,9 @@
+<div id="budget_warning">
+  <% if @trip.unpriced_places_count.positive? %>
+    <p class="budget-warning">
+      <i class="fa-solid fa-circle-info"></i>
+      <%= pluralize(@trip.unpriced_places_count, "planned place") %>
+      without a price. Your remaining budget is provisional.
+    </p>
+  <% end %>
+</div>

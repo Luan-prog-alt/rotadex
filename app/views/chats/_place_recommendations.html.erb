@@ -16,8 +16,9 @@
         <% end %>
 
         <%= render "chats/place_card",
-                   place: place,
-                   number: index.nil? ? nil : index + 1 %>
+           place: place,
+           trip: trip,
+           number: index.nil? ? nil : index + 1 %>
 
       <% end %>
 

@@ -3,6 +3,7 @@ Rails.application.routes.draw do
   root to: "pages#home"
   resources :trips, only: %i[index show new create destroy] do
     resources :chats, only: [:create]
+    resources :saved_places, only: %i[index create update destroy]
   end
   resources :chats, only: [:show] do
     resources :messages, only: [:create]
