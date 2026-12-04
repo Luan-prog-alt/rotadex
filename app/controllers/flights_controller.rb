@@ -16,8 +16,15 @@ class FlightsController < ApplicationController
       @from.present? &&
       @to.present?
 
+    @invalid_airport_codes =
+      @searched &&
+      (
+        ![@from, @to].all? { |code| code.match?(/\A[A-Z]{3}\z/) } ||
+        @from == @to
+      )
+
     @flights =
-      if @searched
+      if @searched && !@invalid_airport_codes
         FlightSearchService.call(@trip, from: @from, to: @to)
       else
         []

@@ -1,15 +1,11 @@
-.airport-field {
-  position: relative;
+.saved-places-empty {
+  a.save-cost-button {
+    display: inline-flex;
+    text-decoration: none;
+    margin-top: 16px;
+  }
 }
 
 .airport-hint {
-  position: absolute;
-  top: 50%;
-  right: 18px;
-  transform: translateY(-50%);
-  font-family: $body-font;
-  font-size: 11px;
-  color: rgba($pokedex-screen-text, 0.55);
-  white-space: nowrap;
-  pointer-events: none;
+  color: $rota-text-muted;
 }

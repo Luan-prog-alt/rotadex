@@ -132,6 +132,13 @@
               </div>
 
             </div>
+            <% elsif controller_name == "flights" && action_name == "index" %>
+
+                <%= link_to trip_path(@trip),
+                    class: "screen-back-button" do %>
+                  <i class="fa-solid fa-arrow-left"></i>
+                  Back to trip
+                <% end %>
 
           <% elsif controller_name == "trips" && action_name == "show" %>
 

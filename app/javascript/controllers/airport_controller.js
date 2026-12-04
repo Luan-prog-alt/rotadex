@@ -14,11 +14,19 @@ export default class extends Controller {
   accept(event) {
     if (event.key !== "Tab" && event.key !== "Enter") return
 
+    if (this.match && event.key === "Enter") {
+      event.preventDefault()
+    }
+
     this.apply()
   }
 
   apply() {
-    if (this.match) this.inputTarget.value = this.match[0]
+    const match = this.findMatch(this.inputTarget.value)
+
+    this.inputTarget.value = match
+      ? match[0]
+      : this.inputTarget.value.trim().toUpperCase()
 
     this.match = null
     this.hintTarget.textContent = ""
@@ -30,10 +38,15 @@ export default class extends Controller {
     if (query.length < 2) return null
 
     return (
-      this.listValue.find(([code]) => code.toLowerCase() === query) ||
-      this.listValue.find(([, city]) => this.normalize(city).startsWith(query)) ||
+      this.listValue.find(([code]) =>
+        code.toLowerCase() === query
+      ) ||
+      this.listValue.find(([, city]) =>
+        this.normalize(city).startsWith(query)
+      ) ||
       this.listValue.find(([, city, country]) =>
-        this.normalize(`${city} ${country}`).includes(query))
+        this.normalize(`${city} ${country}`).includes(query)
+      )
     )
   }
 

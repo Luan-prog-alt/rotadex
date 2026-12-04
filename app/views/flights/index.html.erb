@@ -166,6 +166,18 @@
             </article>
 
           <% end %>
+          <% elsif @invalid_airport_codes %>
+
+  <div class="saved-places-empty">
+    <i class="fa-solid fa-circle-exclamation"></i>
+
+    <h3>Invalid airport codes</h3>
+
+    <p>
+      Enter two different 3-letter airport codes,
+      such as SEA and ARN.
+    </p>
+  </div>
 
         <% elsif @searched %>
 
