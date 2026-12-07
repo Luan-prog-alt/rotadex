@@ -1,1 +1,210 @@
-Rails app generated with [lewagon/rails-templates](https://github.com/lewagon/rails-templates), created by the [Le Wagon coding bootcamp](https://www.lewagon.com) team.
+<p align="center">
+  <img src="app/assets/images/rotadex-mascot.svg" alt="RotaDex mascot" width="110">
+</p>
+
+<h1 align="center">RotaDex</h1>
+<p align="center">Discover destinations, explore places and plan your trip in one place.</p>
+
+## About
+
+Planning a trip often means switching between maps, travel websites, flight searches and spreadsheets. We built RotaDex to bring those steps together without requiring travelers to have every detail figured out before they start.
+
+RotaDex is an AI-assisted travel planning application. You can start with a destination in mind or discover one through conversation, explore recommendations on a map, save your favorite places and build a budget as your plans take shape.
+
+The project was developed as our final team project at Le Wagon, batch #2395.
+
+**Live demo:** [RotaDex on Heroku](https://rota-surfin-web.herokuapp.com/)
+
+## Features
+
+- **Destination discovery:** explore possible destinations through a dedicated chat and turn a suggestion into a trip.
+- **Trip management:** organize multiple trips, define travel dates, group size, budget and currency, or start with an incomplete plan.
+- **Travel assistant:** receive contextual recommendations, update trip details through conversation and continue planning across multiple chats.
+- **Personalized memory:** retrieve relevant traveler preferences from previous conversations using semantic search.
+- **Interactive exploration:** browse hotels, restaurants and attractions through recommendation cards and a synchronized Mapbox map.
+- **Saved places:** keep a shortlist of places for each trip without automatically committing to an expense.
+- **Budget planning:** choose which saved items count toward the budget, enter manual estimates and track planned expenses and remaining funds.
+- **Hotel pricing:** retrieve available price estimates based on travel dates, currency and number of travelers.
+- **Flight search:** search round-trip flight options and add selected flights to the trip budget.
+
+## Screenshots
+
+### Home and destination discovery
+
+![RotaDex homepage and destination discovery](docs/screenshots/homepage.webp)
+
+### My trips
+
+![Trip collection with destination images and travel details](docs/screenshots/my-trips.webp)
+
+### Travel assistant
+
+![AI travel assistant with interactive map and place recommendations](docs/screenshots/travel-assistant.webp)
+
+### Trip and budget overview
+
+![Trip dashboard with planned expenses and remaining budget](docs/screenshots/budget-overview.webp)
+
+## Tech stack
+
+| Area | Technologies |
+| --- | --- |
+| Backend | Ruby 3.3.5, Ruby on Rails 8.1 |
+| Frontend | ERB, HTML, SCSS, JavaScript, Bootstrap, Hotwire (Turbo and Stimulus), Importmap |
+| Database | PostgreSQL, pgvector, Neighbor |
+| AI | RubyLLM, OpenAI, text-embedding-3-small |
+| Travel data | SerpApi — Google Maps, Google Hotels, Google Flights and destination images |
+| Maps | Mapbox GL JS |
+| Authentication | Devise |
+| Background jobs and messaging | Active Job, Solid Queue, Action Cable, Solid Cable |
+| Deployment | Heroku |
+
+## How it works
+
+The application follows a Rails monolith architecture. Controllers handle requests and access to user-owned records, while service objects contain the AI, search, memory and pricing logic. The frontend uses server-rendered views with Hotwire rather than a separate JavaScript application.
+
+```mermaid
+flowchart TD
+    UI[Browser / Hotwire] --> Rails[Rails controllers]
+    Rails --> Services[Application services]
+    Rails --> DB[(PostgreSQL + pgvector)]
+    Services --> AI[RubyLLM / OpenAI]
+    Services --> Search[SerpApi]
+    Services --> DB
+    Services --> Streams[Turbo Streams / Action Cable]
+    Streams --> UI
+    Rails --> Jobs[Active Job]
+    Jobs --> Search
+    Jobs --> DB
+    UI --> Maps[Mapbox GL JS]
+```
+
+### AI recommendations and memory
+
+The travel assistant receives the current trip details, conversation history and relevant stored preferences. RubyLLM connects the assistant to a travel search tool, which retrieves structured place data through SerpApi.
+
+The assistant references returned place IDs. The backend matches those IDs against the tool results before storing recommendation data alongside the message. This allows the interface to render cards and map markers from structured data instead of parsing addresses or ratings from generated prose.
+
+Assistant responses are streamed to the browser through Turbo Streams. Preferences extracted from conversations are stored as user-level or trip-specific memories, with embeddings used for similarity search and duplicate detection. Memory retrieval is scoped to the current user and relevant trip.
+
+### Budget and pricing
+
+Saving a place and including it in the budget are separate actions. Travelers can compare alternatives without counting every saved hotel or activity as an expense.
+
+Budget totals are calculated from persisted estimates in Rails, not generated by the language model. Hotel pricing distinguishes matching total quotes from projected nightly-rate estimates and records source information when available. Manual estimates can also be entered. Background jobs refresh hotel pricing when relevant trip details change, while preserving manual estimates.
+
+RotaDex is a planning tool, not a booking platform. Prices and availability can change, and unpriced items are not included in the numeric expense total.
+
+### Data model
+
+```mermaid
+erDiagram
+    USER ||--o{ TRIP : owns
+    USER ||--o{ TRIP_MEMORY : owns
+    TRIP ||--o{ CHAT : contains
+    CHAT ||--o{ MESSAGE : contains
+    TRIP ||--o{ SAVED_PLACE : contains
+    TRIP o|--o{ TRIP_MEMORY : scopes
+```
+
+## Getting started
+
+### Prerequisites
+
+- Ruby 3.3.5 and Bundler
+- PostgreSQL running locally, with the pgvector extension installed and available to the database
+- API credentials for OpenAI, SerpApi and Mapbox
+- Git and the native build dependencies required by the Ruby gems
+
+Clone this repository and open its root directory in your terminal. Then install dependencies:
+
+```bash
+bundle install
+```
+
+Create a `.env` file in the project root:
+
+```dotenv
+OPENAI_API_KEY=your_openai_api_key
+SERPAPI_API_KEY=your_serpapi_api_key
+MAPBOX_API_KEY=your_mapbox_public_token
+```
+
+| Variable | Purpose |
+| --- | --- |
+| `OPENAI_API_KEY` | AI conversations, trip detail extraction and embeddings |
+| `SERPAPI_API_KEY` | Place searches, hotel pricing, flight searches and destination images |
+| `MAPBOX_API_KEY` | Interactive maps in the browser |
+
+Use a public Mapbox token with appropriate URL restrictions. Keep server-side API keys out of source control. The `.env` file is ignored by Git.
+
+The configured default chat model is defined in `config/initializers/ruby_llm.rb`. Make sure your OpenAI account has access to that model, or configure a compatible model that supports tool calling and streaming.
+
+Prepare the database and start Rails:
+
+```bash
+bin/rails db:prepare
+bin/dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) and create an account. If your local PostgreSQL setup requires a different role or connection, adjust the development database configuration or provide a suitable `DATABASE_URL`.
+
+For a fresh setup, `bin/setup` also installs dependencies, prepares the database and starts the development server.
+
+### Deployment
+
+The project was deployed to Heroku. In production, configure the API variables through the hosting environment, provide `DATABASE_URL` and any required Rails secret configuration, enable pgvector, and prepare the application database and Solid adapters. Production uses Solid Queue for background jobs; ensure a queue worker is running (for example, `bin/jobs`).
+
+## Engineering decisions
+
+The following summarizes decisions reflected in the current implementation; these are not separate formal ADR files.
+
+| Decision | Reason |
+| --- | --- |
+| Rails monolith with Hotwire | Keep the application in one codebase while supporting responsive interactions and streamed chat updates. |
+| Service objects for external integrations | Separate AI, search, memory and pricing logic from request handling. |
+| Structured place data | Keep recommendation cards and map markers tied to search results rather than generated text. |
+| PostgreSQL with pgvector | Store application data and searchable traveler memories in the same database. |
+| Deterministic budget calculations | Keep financial totals independent of AI-generated estimates. |
+| Background jobs for image and price updates | Move selected external requests away from the main planning flow. |
+
+### Guardrails and reliability
+
+The current implementation includes authenticated, user-scoped trip and chat access; model validations; unique saved-place identifiers per trip; sanitized Markdown rendering; a ten-user-message limit per trip chat; and validation of AI-generated trip updates. Assistant prompts instruct the model not to invent prices, availability or place IDs. These prompt rules reduce risk but do not guarantee factual accuracy or enforce every limit at runtime.
+
+The application also includes Rails request-tagged production logs, error logging for selected integrations and background jobs, and a health endpoint at `/up`. The health endpoint is a basic application check, not an end-to-end test of external APIs.
+
+## Development and testing
+
+The repository includes Rails model, controller and job test files, along with local quality and security tooling.
+
+```bash
+bin/rails test
+bin/rubocop
+bin/brakeman
+bin/bundler-audit
+```
+
+Run `bin/ci` to execute the configured local quality checks. The presence of these tools does not imply comprehensive test coverage or a passing automated deployment pipeline.
+
+## Next steps
+
+- Expand automated coverage for AI responses, external API failures, pricing and budget calculations.
+- Add stronger runtime limits, timeouts and retry policies for external requests.
+- Validate flight pricing server-side before treating a submitted offer as provider-sourced.
+- Add user-facing controls for reviewing and deleting stored AI memories.
+- Introduce monitoring for API latency, errors, token usage and background job failures.
+- Document architectural decisions as individual ADRs as the application evolves.
+
+## Contributors
+
+Built collaboratively by the RotaDex team during Le Wagon's Web Development bootcamp, batch #2395.
+
+- [Luan Gustavo Girardi Sampaio](https://github.com/Luan-prog-alt)
+- [Luis Henrique Ponciano](https://github.com/surfin-web)
+- [Yasmim de Carvalho](https://github.com/YasmimDeCarvalho)
+
+## Acknowledgments
+
+The project started from the [Le Wagon Rails template](https://github.com/lewagon/rails-templates). Thanks to the Le Wagon instructors and classmates who provided feedback throughout development.
+
